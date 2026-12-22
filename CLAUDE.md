@@ -37,6 +37,7 @@ Speech is recognized on the player's computer by whisper-jni with the English `g
 
 - `IncantationComposer` puts together verses from `src/main/resources/assets/ars_nouveau/incantations/verses.json`. ` / ` separates the two lines of a rhyming couplet, and `{one|other}` is a choice between words that fit equally well.
 - A new glyph needs a verse under `glyphs` and, if one suits it, a place in a theme's `glyphs` list. A test fails for any glyph in `GlyphLib` without a verse.
+- Glyphs of Ars Elemental and Not Enough Glyphs have verses too, keyed by id without the namespace. `ADDON_GLYPHS` in the test lists them. Other mods' glyphs use the `unknown` verses. Ars Elemental's `aquatic_filter` keeps water creatures out and `not_aquatic_filter` lets only them in, and so on for its other filters.
 - Verses must make sense for the glyph. Put violent verses about strength in `harsh`, which gentle spells such as Heal do not use.
 - The same spell, name, rhyme style and variation must always give the same text, because players learn it and a cast checks it again. Changing verses changes the words of existing spells.
 - Every grand incantation ends with the spell's name, including ones players wrote themselves.

@@ -104,7 +104,51 @@
         "touch",
         "self",
         "pantomime",
-        "underfoot"
+        "underfoot",
+        "arc_projectile",
+        "homing_projectile",
+        "missile",
+        "ray",
+        "trail",
+        "overhead",
+        "propagator_arc",
+        "propagator_homing",
+        "propagate_missile",
+        "propagate_projectile",
+        "propagate_self",
+        "propagate_overhead",
+        "propagate_underfoot",
+        "propagate_plane",
+        "chaining",
+        "reverse_direction",
+        "filter_random",
+        "aerial_filter",
+        "not_aerial_filter",
+        "aquatic_filter",
+        "not_aquatic_filter",
+        "fiery_filter",
+        "not_fiery_filter",
+        "insect_filter",
+        "not_insect_filter",
+        "summon_filter",
+        "not_summon_filter",
+        "undead_filter",
+        "not_undead_filter",
+        "filter_not_self",
+        "filter_self",
+        "filter_dark",
+        "filter_light",
+        "filter_animal",
+        "filter_block",
+        "filter_entity",
+        "filter_is_baby",
+        "filter_is_mature",
+        "filter_item",
+        "filter_living",
+        "filter_living_not_monster",
+        "filter_living_not_player",
+        "filter_monster",
+        "filter_player"
       ],
       "verses": []
     },
@@ -113,7 +157,8 @@
         "explosion",
         "firework",
         "burst",
-        "earthshake"
+        "earthshake",
+        "cavitate"
       ],
       "harsh": true,
       "verses": [
@@ -146,7 +191,8 @@
         "flare",
         "smelt",
         "fiery_swamp",
-        "evaporate"
+        "evaporate",
+        "conflagrate"
       ],
       "harsh": true,
       "verses": [
@@ -190,7 +236,9 @@
         "gust",
         "wind_shear",
         "wind_burst",
-        "knockback"
+        "knockback",
+        "spark",
+        "discharge"
       ],
       "harsh": true,
       "verses": [
@@ -211,7 +259,9 @@
         "crush",
         "cut",
         "fell",
-        "exchange"
+        "exchange",
+        "flatten",
+        "oxidize"
       ],
       "harsh": true,
       "verses": [
@@ -230,7 +280,13 @@
         "harm",
         "wither",
         "hex",
-        "fangs"
+        "fangs",
+        "envenom",
+        "poison_spores",
+        "phantom_grasp",
+        "nullify_defense",
+        "watery_grave",
+        "spike"
       ],
       "harsh": true,
       "verses": [
@@ -249,7 +305,10 @@
         "heal",
         "grow",
         "harvest",
-        "infuse"
+        "infuse",
+        "cauterize",
+        "feed",
+        "plow"
       ],
       "verses": [
         "Honey and clover, marrow and milk, be made whole.",
@@ -265,7 +324,11 @@
     "water": {
       "glyphs": [
         "conjure_water",
-        "bubble"
+        "bubble",
+        "water_jet",
+        "geyser",
+        "bubble_shield",
+        "watery_grave"
       ],
       "verses": [
         "I have the ocean's promise folded in my pocket.",
@@ -297,7 +360,8 @@
         "phantom_block",
         "intangible",
         "prestidigitation",
-        "summon_decoy"
+        "summon_decoy",
+        "mist"
       ],
       "verses": [
         "I wear the dusk as others wear a cloak.",
@@ -334,7 +398,9 @@
         "snare",
         "orbit",
         "wall",
-        "rune"
+        "rune",
+        "life_link",
+        "charm"
       ],
       "verses": [
         "I hold the other end of every chain.",
@@ -351,7 +417,10 @@
         "summon_undead",
         "summon_steed",
         "summon_vex",
-        "animate_block"
+        "animate_block",
+        "summon_bee",
+        "summon_slime",
+        "carian_phalanx"
       ],
       "verses": [
         "I set a place at my table for guests from the other side.",
@@ -388,7 +457,8 @@
         "ender_inventory",
         "name",
         "rotate",
-        "wololo"
+        "wololo",
+        "conjure_terrain"
       ],
       "verses": [
         "Tools, leap up from the bench and busy yourselves.",
@@ -397,6 +467,62 @@
         "Hammer and needle, spindle and wheel, / work for me quickly in timber and steel.",
         "Measure it once and measure it twice, / then fit it together, exact and precise.",
         "Put this one here and put that one there, / and finish the work with a flourish and flair."
+      ]
+    },
+    "contingency": {
+      "glyphs": [
+        "contingency_blink",
+        "contingency_death",
+        "contingency_fall",
+        "contingency_fire",
+        "contingency_heal",
+        "contingency_health",
+        "contingency_time"
+      ],
+      "verses": [
+        "I set a snare in the days to come, and I leave it unsprung.",
+        "Sleep lightly, my spell, with one ear to the door.",
+        "This is a letter that opens itself when the time is right.",
+        "Not now, not yet, but mark my words, it will come.",
+        "I tie the knot, I set the spring, / and wait to hear the small bell ring.",
+        "Watch by the window and watch by the gate, / for you are my sentry, and so you must wait."
+      ]
+    },
+    "filter": {
+      "glyphs": [
+        "aerial_filter",
+        "not_aerial_filter",
+        "aquatic_filter",
+        "not_aquatic_filter",
+        "fiery_filter",
+        "not_fiery_filter",
+        "insect_filter",
+        "not_insect_filter",
+        "summon_filter",
+        "not_summon_filter",
+        "undead_filter",
+        "not_undead_filter",
+        "filter_not_self",
+        "filter_self",
+        "filter_dark",
+        "filter_light",
+        "filter_animal",
+        "filter_block",
+        "filter_entity",
+        "filter_is_baby",
+        "filter_is_mature",
+        "filter_item",
+        "filter_living",
+        "filter_living_not_monster",
+        "filter_living_not_player",
+        "filter_monster",
+        "filter_player"
+      ],
+      "verses": [
+        "Read every face, and stop at the right one.",
+        "I have written a list, and the magic will keep to it.",
+        "Knock at the proper door and walk past all the others.",
+        "Sift the wheat and sort the grain, / let some pass by and some remain."
       ]
     }
   },
@@ -733,6 +859,290 @@
     ],
     "wololo": [
       "Change your colors, and forget which side you were on."
+    ],
+    "arc_projectile": [
+      "Rise in a curve and come down like a well thrown stone.",
+      "Up and over, high and wide, / and down upon the other side."
+    ],
+    "homing_projectile": [
+      "Sniff out my target like a hound upon a trail.",
+      "Turn when they turn and bend when they bend, / and follow them down to the very end."
+    ],
+    "missile": [
+      "Go out with a short fuse and a long memory.",
+      "Fly for a while, and then open your hand above them."
+    ],
+    "ray": [
+      "One straight beam from my finger, and it is already there.",
+      "Swift as a glance and thin as a thread, / the light has arrived before it was said."
+    ],
+    "trail": [
+      "Leave a footprint of magic at every step of the way.",
+      "All along the path you fly, / drop your magic, passing by."
+    ],
+    "overhead": [
+      "Climb to the place just above my hat."
+    ],
+    "propagator_arc": [
+      "From where you land, leap up again in a high curve."
+    ],
+    "propagator_homing": [
+      "From where you land, go hunting for another."
+    ],
+    "propagate_missile": [
+      "From where you land, send out a second messenger with a burning tail."
+    ],
+    "propagate_projectile": [
+      "From where you land, fly onward the way I am looking."
+    ],
+    "propagate_self": [
+      "When that is finished, come back home to me."
+    ],
+    "propagate_overhead": [
+      "Now rise from that place and work your will above it."
+    ],
+    "propagate_underfoot": [
+      "Now drop from that place and work your will beneath it."
+    ],
+    "propagate_plane": [
+      "Lay yourself flat and even, like a cloth upon a table."
+    ],
+    "chaining": [
+      "Jump from one to the next, and then to the one after.",
+      "Neighbor to neighbor and friend to friend, / pass it along until the end."
+    ],
+    "reverse_direction": [
+      "Go round to the far side, and come at it from behind."
+    ],
+    "filter_random": [
+      "I toss a silver coin, and the magic abides by the fall.",
+      "Heads you go and tails you stay, / luck alone will choose today."
+    ],
+    "cavitate": [
+      "Fold inward, you waters, and then clap like a giant's hands.",
+      "Squeeze the bubble until it breaks, / and feel how the whole of the river bed shakes."
+    ],
+    "conflagrate": [
+      "You who carry a flame, become the whole bonfire.",
+      "Where one is burning, all shall burn, / and each shall catch it in their turn."
+    ],
+    "spark": [
+      "Snap, little spark, from my finger to your nose.",
+      "A prickle, a crackle, a bright blue sting, / and all of your bones will begin to sing."
+    ],
+    "discharge": [
+      "Give up the lightning that you carry, all of it at once.",
+      "The charge has been building, and now I let it out."
+    ],
+    "flatten": [
+      "Lie down flat, as dough beneath the rolling pin."
+    ],
+    "oxidize": [
+      "Rust, creep over the metal like moss upon a grave.",
+      "Turn green, you copper, and turn red, you iron."
+    ],
+    "envenom": [
+      "Drink deep of the serpent's cup, one slow drop at a time.",
+      "Venom, find the vein and follow it to the heart."
+    ],
+    "poison_spores": [
+      "Burst, you ripe toadstools, and fill the air with your dust.",
+      "The sickness that sleeps in you shall visit all your friends."
+    ],
+    "phantom_grasp": [
+      "A cold hand reaches through your ribs and takes what it needs.",
+      "Feed the grave and starve the living, for the ghosts are hungry."
+    ],
+    "nullify_defense": [
+      "There is no rest between the blows, and no time to raise your guard."
+    ],
+    "watery_grave": [
+      "Let the deep water close above you, and keep your last breath.",
+      "Down you go, and down you stay, / a hundred fathoms from the day."
+    ],
+    "spike": [
+      "Grow, you long stone teeth, and wait for a careless foot.",
+      "A fang of the cavern, patient and tall, / to catch whoever is going to fall."
+    ],
+    "cauterize": [
+      "Kiss the wound with fire, and let the poison burn away.",
+      "It stings for a moment, and then it is clean."
+    ],
+    "feed": [
+      "Open wide, for I have brought you your supper.",
+      "Eat, my friend, until your belt begins to complain."
+    ],
+    "plow": [
+      "Turn over, dark soil, and make a bed for the seeds.",
+      "I draw the furrow long and straight, / from the old oak tree to the garden gate."
+    ],
+    "water_jet": [
+      "Press the sea through the eye of a needle, and let it cut.",
+      "Thin as a lance and hard as a nail, / no armor will help you, no buckler, no mail."
+    ],
+    "geyser": [
+      "Boil up from below, you buried spring, and throw them at the clouds.",
+      "The ground is a kettle, the water is steam, / and up they will go on a roaring stream."
+    ],
+    "bubble_shield": [
+      "Close around me, bright skin of water, and turn the blow aside.",
+      "Round as a pearl and clear as the rain, / hold back the hurt and hold back the pain."
+    ],
+    "mist": [
+      "Come down from the hills, white fog, and hide us all.",
+      "Grey is the morning and thick is the air, / and nobody knows who is standing where."
+    ],
+    "life_link": [
+      "Your heart and mine shall beat upon a single string.",
+      "What wounds the one will wound the other, / as if you were my own twin brother."
+    ],
+    "charm": [
+      "Look into my eyes, and remember that we were always friends.",
+      "Forget your quarrel, forget your lord, / and come to my side and lay down your sword."
+    ],
+    "rage": [
+      "See red, and nothing but red, until you are done.",
+      "Bite the hand that feeds you, and then bite the next one.",
+      "Fury, climb into the saddle and take up the reins.",
+      "Friend or stranger, great or small, / turn around and fight them all."
+    ],
+    "summon_bee": [
+      "Out of the hive, my golden guards, with your needles drawn.",
+      "Buzz and hum and dart and sting, / three small knights on a silver wing."
+    ],
+    "summon_slime": [
+      "Hop to my side, you green and wobbling fellows.",
+      "Squelch and wobble, bounce and roll, / come up, green friends, from your muddy hole."
+    ],
+    "carian_phalanx": [
+      "Blades of pale light, hang about my shoulders and wait.",
+      "Five bright swords in a ring around me, / to strike at whatever foe has found me."
+    ],
+    "conjure_terrain": [
+      "Good honest earth, heap yourself up where I point.",
+      "From nothing at all, a handful of ground, / and then a whole hillock, sturdy and round."
+    ],
+    "slip_feet": [
+      "Butter the floor and oil the road beneath your boots.",
+      "Skate and slither, slip and slide, / there is no floor that will be your guide.",
+      "Try to stand still, and see how far you travel."
+    ],
+    "ride": [
+      "Hold still, good beast, while I climb upon your back.",
+      "I have no bridle and no rein, / so carry me off by hill and plain."
+    ],
+    "momentum": [
+      "You are already moving, so move faster still.",
+      "The wheel is rolling down the hill, / and nobody living can make it stand still.",
+      "Lean into the way you were going, and be carried along by it."
+    ],
+    "resize": [
+      "Forget your proper size, and wear the one I give you.",
+      "Tall as a tower or small as a mouse, / to stride over treetops or hide in the house.",
+      "The tailor of the world has measured you wrong."
+    ],
+    "aerial_filter": [
+      "Spare every creature that rides upon the wind."
+    ],
+    "not_aerial_filter": [
+      "Seek only those who live upon the wing."
+    ],
+    "aquatic_filter": [
+      "Leave the fish and the frogs in peace."
+    ],
+    "not_aquatic_filter": [
+      "Seek only those who breathe beneath the waves."
+    ],
+    "fiery_filter": [
+      "Pass over all who were born in the flames."
+    ],
+    "not_fiery_filter": [
+      "Seek only those whom fire cannot burn."
+    ],
+    "insect_filter": [
+      "Do no work on spiders, nor on anything that scuttles."
+    ],
+    "not_insect_filter": [
+      "Seek only the crawlers with too many legs."
+    ],
+    "summon_filter": [
+      "Pass by any servant that was called here by a spell."
+    ],
+    "not_summon_filter": [
+      "Seek only those who were summoned from elsewhere."
+    ],
+    "undead_filter": [
+      "Let the dead lie, for this is not meant for them."
+    ],
+    "not_undead_filter": [
+      "Seek only the dead who have forgotten to rest."
+    ],
+    "filter_not_self": [
+      "Whoever this is for, it is not for me."
+    ],
+    "filter_self": [
+      "Know your own master, and answer to nobody else."
+    ],
+    "filter_dark": [
+      "Work only where the lamps have all gone out."
+    ],
+    "filter_light": [
+      "Work only where the sunlight can find you."
+    ],
+    "filter_animal": [
+      "This is for the beasts of the field and the forest."
+    ],
+    "filter_block": [
+      "This is for stone and timber, and not for flesh."
+    ],
+    "filter_entity": [
+      "This is for things that move, and not for walls."
+    ],
+    "filter_is_baby": [
+      "This is only for the little ones, still new to the world."
+    ],
+    "filter_is_mature": [
+      "This is only for the fully grown, so let the young ones be."
+    ],
+    "filter_item": [
+      "This is for the trinkets that lie forgotten on the floor."
+    ],
+    "filter_living": [
+      "This is only for those with breath in their lungs."
+    ],
+    "filter_living_not_monster": [
+      "This is for the living, but never for a monster."
+    ],
+    "filter_living_not_player": [
+      "This is for the living, but not for my fellow travelers."
+    ],
+    "filter_monster": [
+      "This is for the monsters, and the monsters alone."
+    ],
+    "filter_player": [
+      "This is for the wanderers who walk the world as I do."
+    ],
+    "contingency_blink": [
+      "When next you vanish and appear again, this spell will be there first."
+    ],
+    "contingency_death": [
+      "When your last breath leaves you, let this magic wake.",
+      "The day you fall, the hour you die, / this sleeping spell will open its eye."
+    ],
+    "contingency_fall": [
+      "When the ground drops away beneath you, let this magic catch hold."
+    ],
+    "contingency_fire": [
+      "When the first flame bites you, let this magic answer."
+    ],
+    "contingency_heal": [
+      "When your wounds begin to close, let this magic follow."
+    ],
+    "contingency_health": [
+      "When your strength runs low and your knees give way, let this magic wake."
+    ],
+    "contingency_time": [
+      "When the last grain of sand has dropped, let this magic wake."
     ]
   }
 }

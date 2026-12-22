@@ -19,6 +19,22 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 class IncantationComposerTest {
     private static final int MOST_WORDS_OVER = 16;
     private static final VerseLibrary LIBRARY = VerseLibrary.load();
+    /** The glyphs of Ars Elemental 0.7.11 and Not Enough Glyphs 4.6, which are not in GlyphLib. */
+    private static final List<String> ADDON_GLYPHS = List.of(
+            "arc_projectile", "homing_projectile", "missile", "ray", "trail", "overhead", "propagator_arc",
+            "propagator_homing", "propagate_missile", "propagate_projectile", "propagate_self", "propagate_overhead",
+            "propagate_underfoot", "propagate_plane", "chaining", "reverse_direction", "filter_random", "cavitate",
+            "conflagrate", "spark", "discharge", "flatten", "oxidize", "envenom", "poison_spores", "phantom_grasp",
+            "nullify_defense", "watery_grave", "spike", "cauterize", "feed", "plow", "water_jet", "geyser",
+            "bubble_shield", "mist", "life_link", "charm", "rage", "summon_bee", "summon_slime", "carian_phalanx",
+            "conjure_terrain", "slip_feet", "ride", "momentum", "resize", "aerial_filter", "not_aerial_filter",
+            "aquatic_filter", "not_aquatic_filter", "fiery_filter", "not_fiery_filter", "insect_filter",
+            "not_insect_filter", "summon_filter", "not_summon_filter", "undead_filter", "not_undead_filter",
+            "filter_not_self", "filter_self", "filter_dark", "filter_light", "filter_animal", "filter_block",
+            "filter_entity", "filter_is_baby", "filter_is_mature", "filter_item", "filter_living",
+            "filter_living_not_monster", "filter_living_not_player", "filter_monster", "filter_player",
+            "contingency_blink", "contingency_death", "contingency_fall", "contingency_fire", "contingency_heal",
+            "contingency_health", "contingency_time");
 
     private static List<String> fireball(int amplify, int aoe) {
         List<String> glyphs = new ArrayList<>(List.of("glyph_projectile", "glyph_explosion"));
@@ -134,6 +150,18 @@ class IncantationComposerTest {
             }
         }
         assertEquals(List.of(), missing);
+    }
+
+    @Test
+    void addonGlyphsHaveTheirOwnVerses() {
+        assertEquals(List.of(), ADDON_GLYPHS.stream().filter(glyph -> !LIBRARY.glyphs().containsKey(glyph)).toList());
+        for (String glyph : ADDON_GLYPHS) {
+            for (RhymeStyle style : RhymeStyle.values()) {
+                String text = IncantationComposer.compose(List.of("glyph_" + glyph), "", 60, style, 0);
+                List<String> own = LIBRARY.glyphs().get(glyph).stream().map(verse -> verse.replace(" / ", " ")).toList();
+                assertTrue(own.stream().anyMatch(text::contains), glyph + ": " + text);
+            }
+        }
     }
 
     @Test
