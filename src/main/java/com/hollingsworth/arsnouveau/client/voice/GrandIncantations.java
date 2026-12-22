@@ -9,6 +9,7 @@ import com.hollingsworth.arsnouveau.api.spell.AbstractSpellPart;
 import com.hollingsworth.arsnouveau.common.spell.incantation.GrandSpells;
 import com.hollingsworth.arsnouveau.common.spell.incantation.IncantationComposer;
 import com.hollingsworth.arsnouveau.common.spell.incantation.IncantationText;
+import com.hollingsworth.arsnouveau.setup.config.Config;
 import com.hollingsworth.arsnouveau.setup.config.ServerConfig;
 import net.neoforged.fml.loading.FMLPaths;
 import org.jetbrains.annotations.Nullable;
@@ -72,14 +73,15 @@ public final class GrandIncantations {
         return required == 0 ? null : new Incantation(text(recipe, caster.getSpellName(slot), required), slot);
     }
 
-    /** If a spell has outgrown the player's text, verses are added to the end of it. */
+    /** Always ends with the name of the spell. If a spell has outgrown the player's text, verses are added to it. */
     public static String text(List<AbstractSpellPart> recipe, String spellName, int requiredWords) {
         String own = ServerConfig.ALLOW_PLAYER_INCANTATIONS.get() ? playerTexts.getOrDefault(IncantationText.normalize(spellName), "") : "";
-        return IncantationComposer.extend(own, glyphIds(recipe), requiredWords);
+        return IncantationComposer.extend(own, glyphIds(recipe), spellName, requiredWords, Config.INCANTATION_RHYMES.get());
     }
 
-    public static String written(List<AbstractSpellPart> recipe, int requiredWords) {
-        return IncantationComposer.compose(glyphIds(recipe), requiredWords);
+    /** Variation 0 is the one used when the player has not saved a text. */
+    public static String written(List<AbstractSpellPart> recipe, String spellName, int requiredWords, long variation) {
+        return IncantationComposer.compose(glyphIds(recipe), spellName, requiredWords, Config.INCANTATION_RHYMES.get(), variation);
     }
 
     private static List<String> glyphIds(List<AbstractSpellPart> recipe) {

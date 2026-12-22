@@ -1205,6 +1205,10 @@ public class LangDatagen extends LanguageProvider {
         add("ars_nouveau.incantation.editor_title", "Incantation of %s");
         add("ars_nouveau.incantation.editor_save", "Save");
         add("ars_nouveau.incantation.editor_reset", "Write one for me");
+        add("ars_nouveau.incantation.rhymes", "Rhymes");
+        add("ars_nouveau.incantation.rhymes.never", "Never");
+        add("ars_nouveau.incantation.rhymes.sometimes", "Sometimes");
+        add("ars_nouveau.incantation.rhymes.often", "Often");
         add("ars_nouveau.incantation.editor_words", "%s of %s words");
         add("ars_nouveau.incantation.editor_repetitive", "%s of %s words, but too many are repeated");
         add("ars_nouveau.incantation.editor_locked", "This server does not allow custom incantations");

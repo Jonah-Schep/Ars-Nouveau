@@ -1,0 +1,738 @@
+{
+  "opening": [
+    "Hear me, ancient powers, and wake from your sleep.",
+    "By root and star and rising tide, I begin.",
+    "I open the old book and speak its first word.",
+    "Silence, all the world, for I am speaking now.",
+    "{Gather|Draw} close, you spirits, for the hour has arrived.",
+    "With steady breath and open hand, I start the great working.",
+    "Here I stand, and here the magic must answer.",
+    "Candles, burn low, and pages, turn yourselves.",
+    "I knock three times upon the gate of wonders.",
+    "I light the lamp and draw the ring, / and call the old, forgotten thing.",
+    "Awake, awake, you powers deep, / I call you from your ancient sleep.",
+    "Come {near|close}, you spirits, hear my rhyme, / and step across the edge of time.",
+    "I turn the page, I raise my hand, / now hear me, sea, and hear me, land.",
+    "By candle, bell, and silver key, / I bid the hidden world hear me."
+  ],
+  "closing": [
+    "By my word, let it be done.",
+    "The circle is closed, and the spell is cast.",
+    "This is my command, and it is finished.",
+    "So I have spoken, and so it shall be.",
+    "The last word falls, and the magic is free.",
+    "Now go, and do as you were told.",
+    "I shut the book, and the world obeys.",
+    "Here ends the chant, and here begins the wonder.",
+    "The words are said, the deed is near, / now let the magic enter here.",
+    "The ring is closed, the thread is spun, / I speak the word and it is done.",
+    "So ends my song, so starts the spell, / go forth, my magic, and serve me well.",
+    "My voice has carried, my will is known, / now reap the power that I have sown."
+  ],
+  "general": [
+    "I have walked the long road to stand upon this ground.",
+    "Seven winters I carried these words beneath my ribs.",
+    "Let the stars lean close, for they will want to listen.",
+    "The owl knows my name, and so does the deep black lake.",
+    "I ask no favor, for this debt was owed to me.",
+    "Let the caves below repeat each word I say.",
+    "My teacher whispered this to me beside a dying fire.",
+    "Every raven on the rooftop has gone quiet now.",
+    "I draw the first circle in salt and the second in ash.",
+    "The ink is dry, the moon is high, and my hand is steady.",
+    "Neither gold nor sorrow shall turn me from my purpose.",
+    "I hold the thread that ties the tide to the moon.",
+    "There is a door behind the wind, and I have found the key.",
+    "I speak for the ones who wrote these pages before me.",
+    "Turn, great wheel of heaven, and grind the hours small.",
+    "Every clock in every tower must stop and wait for me.",
+    "I was a child when I first dreamed of this day.",
+    "Bring me the hush that comes before the avalanche.",
+    "I bind it with my breath and I aim it with my eye.",
+    "No tongue can unsay what mine has said tonight.",
+    "Old serpent under the sea, lift up your heavy head.",
+    "The price is written, the price is weighed, the price is paid.",
+    "Listen, for I will not say this a second time.",
+    "All the roads of the kingdom are leading to this place.",
+    "I feel the magic gather like rain behind a dam.",
+    "Songs will be sung of this in halls not yet built.",
+    "I set my name upon it, as a seal upon a letter.",
+    "Go now, for the waiting is over and the way is clear.",
+    "Nine locks held this secret, and I have opened them all.",
+    "What the wise men feared to read, I now recite aloud.",
+    "Even the crickets hush, as if they know what follows.",
+    "A shiver runs along the floor and up into my palms.",
+    "I learned these words by heart, and my heart will not forget them.",
+    "The runes along my sleeve begin to {glow|hum|shine}.",
+    "The owl is hushed, the fox has fled, / the page remembers what I said.",
+    "I paid in years, I paid in gold, / to learn the words the sages told.",
+    "No lock, no law, no crown, no king / can still the song that I now sing.",
+    "The ink runs bright, the paper hums, / make way, make way, the magic comes.",
+    "I learned this verse from a wandering crow, / who heard it sung long, long ago.",
+    "One foot in dream and one in day, / I shape the world by what I say.",
+    "My staff is oak, my robe is blue, / and every word I speak comes true.",
+    "I crossed the marsh, I climbed the stair, / I found this secret waiting there.",
+    "Let doubters laugh and cowards hide, / the oldest powers take my side.",
+    "I tie the knot, I turn the wheel, / and what I dream, I now make real.",
+    "The kettle sings, the cauldron churns, / and page by page the lesson burns.",
+    "Three drops of silver, a feather, a thorn, / and so an enchantment is properly born.",
+    "I hear a drum beneath the floor, / that no one living has heard before."
+  ],
+  "harsh": [
+    "Burn hotter than the forge where the first swords were made.",
+    "No shield shall turn it, and no armor shall slow it.",
+    "Strike like the hammer of a falling moon.",
+    "I have paid the heavy price, so give me the heavy blow.",
+    "Sharpen its edge upon the teeth of the mountain.",
+    "Let kings tremble in their beds when they hear it coming.",
+    "Take the might of a {charging bull|breaking wave|landslide}, and then take more.",
+    "Ten oxen's strength, a giant's fist, / a power no castle can hope to resist.",
+    "Hit once, and hit so hard that nobody asks for a second.",
+    "The anvil cracks, the armor bends, / and here is where all mercy ends.",
+    "Bare every tooth, unsheathe every claw, / and strike with a fury that knows no law."
+  ],
+  "unknown": [
+    "I name you, %s, and I bid you answer me.",
+    "The craft of %s flows through this working.",
+    "Come forth, %s, from the pages where you were written.",
+    "Old masters of %s, stand here beside me."
+  ],
+  "themes": {
+    "form": {
+      "glyphs": [
+        "projectile",
+        "touch",
+        "self",
+        "pantomime",
+        "underfoot"
+      ],
+      "verses": []
+    },
+    "blast": {
+      "glyphs": [
+        "explosion",
+        "firework",
+        "burst",
+        "earthshake"
+      ],
+      "harsh": true,
+      "verses": [
+        "Let the windows of far cities rattle in their frames.",
+        "Nothing shall remain here but a crater and a rumor.",
+        "First comes the flash, then the silence, and then the end.",
+        "Tear the quiet open from one side to the other.",
+        "Throw the rooftops skyward like a handful of leaves.",
+        "I have bottled a hundred thunderclaps, and now I pull the cork.",
+        "Shatter the silence, scatter the stone, / and leave a great hollow where nothing is grown.",
+        "I count to three, I cover my ears, / for this shall echo a thousand years.",
+        "Boom goes the {hillside|valley}, crack goes the wall, / and down come the towers, one and all.",
+        "The fuse is lit, the die is thrown, / now rattle the world to its deepest bone.",
+        "Let dust go up and towers come down, / and smoke sit high like a {crooked|terrible} crown.",
+        "A flash, a crash, a rolling sound, / a smoking hole within the ground.",
+        "So duck your heads and shut the door, / you have not heard its like before.",
+        "Pack the wrath of a volcano into the space of a walnut.",
+        "Kick the earth so hard that it forgets which way is down.",
+        "Leave only echoes, and let even those be afraid.",
+        "Birds, take wing, and people, take cover.",
+        "The kettle of the world has boiled, and I am lifting the lid.",
+        "Pebble and boulder and gatepost and beam, / burst into pieces with whistle and scream.",
+        "Tumble the turrets and topple the keep, / and wake every soul in the shire from sleep.",
+        "Whatever stood proudly, whatever stood tall, / will lie in the crater, the rubble and all."
+      ]
+    },
+    "fire": {
+      "glyphs": [
+        "ignite",
+        "flare",
+        "smelt",
+        "fiery_swamp",
+        "evaporate"
+      ],
+      "harsh": true,
+      "verses": [
+        "Wake the red dragon that sleeps inside the coal.",
+        "Bring me the heat that waits at the center of the world.",
+        "Sparks, be my heralds, and smoke, be my banner.",
+        "I borrow one bright splinter from the edge of the sun.",
+        "What was cold shall kindle, and what was dark shall blaze.",
+        "Cinders swirl about my boots like eager hounds.",
+        "Ember and ash, cinder and coal, / burn with the heat of a dragon's soul.",
+        "Dance, red fire, and leap up higher, / and turn the dry timber into a pyre.",
+        "Flicker and flame, answer your name, / for no one alive could make you tame.",
+        "The hearth was small, the hearth was tame, / but no wall can hold this greater flame.",
+        "Scarlet and amber, orange and gold, / drive out the shadow and drive out the cold.",
+        "From lantern's wick to blazing sun, / all fires in the world are one.",
+        "Lick at the rafters and gnaw at the door.",
+        "The salamander curls in my palm and asks to be let out.",
+        "Crackle and hiss, my hungry friend, / and eat the world from end to end."
+      ]
+    },
+    "frost": {
+      "glyphs": [
+        "freeze",
+        "cold_snap"
+      ],
+      "harsh": true,
+      "verses": [
+        "The north has sent its white wolves, and they run beside me.",
+        "Breath turns to crystal, and blood turns to slush.",
+        "Hang your long daggers from every branch and beam.",
+        "I speak in the tongue of glaciers, slow and without mercy.",
+        "Snow on the meadow and ice on the bay, / winter has come and is planning to stay.",
+        "Freeze the fountain, frost the pane, / and turn to needles all the rain.",
+        "Blue is the ice and pale is the sky, / and colder than either of those am I.",
+        "The pond is locked, the brook is still, / a silent whiteness takes the hill."
+      ]
+    },
+    "storm": {
+      "glyphs": [
+        "lightning",
+        "gust",
+        "wind_shear",
+        "wind_burst",
+        "knockback"
+      ],
+      "harsh": true,
+      "verses": [
+        "The weather has been waiting years for this permission.",
+        "Hurricane, take off your chains and come when I whistle.",
+        "Clouds, pile up like armies along the horizon.",
+        "I taste copper on the air, and every hair is standing.",
+        "Thunder shall be my drummer and rain my marching feet.",
+        "Howl through the chimney and scream through the pine, / for every wild tempest that blows is mine.",
+        "Roll, dark thunder, and rumble along, / the gale is the singer, and I am the song.",
+        "Bend the tall poplars and flatten the wheat, / and lay the whole field like a rug at my feet.",
+        "The gulls have gone, the sails are torn, / and out of the squall my power is born."
+      ]
+    },
+    "ruin": {
+      "glyphs": [
+        "break",
+        "crush",
+        "cut",
+        "fell",
+        "exchange"
+      ],
+      "harsh": true,
+      "verses": [
+        "Let the dust remember when it was a city.",
+        "I find the crack in everything, and I put my weight upon it.",
+        "Hinges, forget your doors, and mortar, forget your walls.",
+        "A thousand years to raise it, and one word to bring it low.",
+        "Pillar and arch and cellar and beam, / fall to pieces as if in a dream.",
+        "Chisel and hammer, pickaxe and spade, / unmake in a moment what masons have made.",
+        "Rattle and splinter, crumble and fall, / there is no keeping a door or a wall.",
+        "The gate is strong, the lock is stout, / and still I turn it inside out."
+      ]
+    },
+    "death": {
+      "glyphs": [
+        "harm",
+        "wither",
+        "hex",
+        "fangs"
+      ],
+      "harsh": true,
+      "verses": [
+        "The crows have already set their table.",
+        "I have read your name on the last page of the ledger.",
+        "Courage will leave you first, and strength soon after.",
+        "Pale rider, water your horse, for there is work to do.",
+        "Toll, iron bell, for the foe at my gate, / who came here too early and leaves here too late.",
+        "Thorn in the finger and grave in the clay, / run from me, enemy, while you still may.",
+        "By adder's tooth and nightshade's bloom, / I walk my rival to his tomb.",
+        "Your sword will rust, your shield will split, / I name your fate and this is it."
+      ]
+    },
+    "life": {
+      "glyphs": [
+        "heal",
+        "grow",
+        "harvest",
+        "infuse"
+      ],
+      "verses": [
+        "Honey and clover, marrow and milk, be made whole.",
+        "Every meadow I ever walked in lends me its morning.",
+        "Pulse, be strong, and breath, be easy.",
+        "The orchard hums with bees, and so do my hands.",
+        "Blossom and berry, barley and bee, / share all the summer that's in you with me.",
+        "Soft as the moss and warm as the bread, / raise up the weary and strengthen their tread.",
+        "Sap in the maple and lamb on the hill, / life finds a way and it always will.",
+        "Sleep now, sorrow, and pain, take flight, / for all that was broken is mended tonight."
+      ]
+    },
+    "water": {
+      "glyphs": [
+        "conjure_water",
+        "bubble"
+      ],
+      "verses": [
+        "I have the ocean's promise folded in my pocket.",
+        "Rivers, leave your beds and come to where I stand.",
+        "The tide keeps its appointments, and tonight it meets me.",
+        "Trickle and stream and river and sea, / all of the waters are flowing to me.",
+        "Drip from the rafters and pour from the spring, / and drown every sound but the song that I sing.",
+        "The whale has sung, the wave has curled, / to wash the corners of the world."
+      ]
+    },
+    "light": {
+      "glyphs": [
+        "light",
+        "sense_magic",
+        "dispel"
+      ],
+      "verses": [
+        "Old lantern above the clouds, pour out your silver oil.",
+        "What was hidden shall be seen by the glow of my working.",
+        "Dawn, come early, and bring all your trumpets.",
+        "Glimmer and gleam, sparkle and shine, / for all of the lamps in the heavens are mine.",
+        "Chase out the gloom from the crack and the nook, / and brighten each corner wherever I look.",
+        "A candle for the wandering lost, / a beacon for the sea they crossed."
+      ]
+    },
+    "shadow": {
+      "glyphs": [
+        "invisibility",
+        "phantom_block",
+        "intangible",
+        "prestidigitation",
+        "summon_decoy"
+      ],
+      "verses": [
+        "I wear the dusk as others wear a cloak.",
+        "Mirrors, keep my secret, and footprints, fill with rain.",
+        "The moth and the mist have taught me their manners.",
+        "Whisper and vapor, shadow and smoke, / the twilight itself is my hood and my cloak.",
+        "Now you may see me, and now you may not, / and what you remember is quickly forgot.",
+        "Behind the mirror, below the stair, / you swear there is someone, but nobody's there."
+      ]
+    },
+    "flight": {
+      "glyphs": [
+        "launch",
+        "leap",
+        "glide",
+        "slowfall",
+        "blink",
+        "bounce",
+        "toss"
+      ],
+      "verses": [
+        "Heavy things shall dream that they are swallows.",
+        "I have quarreled with the ground, and I am leaving it.",
+        "Horizon, come and stand here at the end of my nose.",
+        "Up past the {steeple|chimney} and over the trees, / carried along by the arm of the breeze.",
+        "Feather and falcon, arrow and kite, / teach me the trick of a feather-light flight.",
+        "No ladder, no staircase, no rope, and no wing, / yet up through the clouds like a skylark I spring."
+      ]
+    },
+    "binding": {
+      "glyphs": [
+        "pull",
+        "gravity",
+        "snare",
+        "orbit",
+        "wall",
+        "rune"
+      ],
+      "verses": [
+        "I hold the other end of every chain.",
+        "No hook is sharper than a word well spoken.",
+        "Struggle if you like, for the knot enjoys it.",
+        "Tether and buckle, anchor and twine, / the end of your leash is already in mine.",
+        "Pull as you will and twist as you may, / whatever I fasten is fastened to stay.",
+        "Round and round the ribbon goes, / and tighter still the circle grows."
+      ]
+    },
+    "summoning": {
+      "glyphs": [
+        "summon_wolves",
+        "summon_undead",
+        "summon_steed",
+        "summon_vex",
+        "animate_block"
+      ],
+      "verses": [
+        "I set a place at my table for guests from the other side.",
+        "Follow my voice across the border, and do not look back.",
+        "Loyal ones, form your ranks behind my shoulder.",
+        "Hoof and claw and wing and tail, / come at my calling through thunder and hail.",
+        "Out of the burrow and out of the bog, / march to me, friends, through the thick of the fog.",
+        "I ring the bell, I blow the horn, / arise, my host, before the morn."
+      ]
+    },
+    "time": {
+      "glyphs": [
+        "delay",
+        "linger",
+        "reset",
+        "rewind"
+      ],
+      "verses": [
+        "The hourglass is mine, and I have laid it on its side.",
+        "Yesterday and tomorrow may sit down and be quiet.",
+        "Minutes, march slowly, for I am still counting you.",
+        "Tick goes the {clock|watch}, and tock goes the chime, / but I am the one who is keeping the time.",
+        "Sand in the glass, stop where you are, / and wait on the word like a wandering star.",
+        "The hands go round, the shadows creep, / the hour I choose is the hour I keep."
+      ]
+    },
+    "craft": {
+      "glyphs": [
+        "craft",
+        "interact",
+        "place_block",
+        "pickup",
+        "redstone_signal",
+        "ender_inventory",
+        "name",
+        "rotate",
+        "wololo"
+      ],
+      "verses": [
+        "Tools, leap up from the bench and busy yourselves.",
+        "A clever hand is worth a dozen strong ones.",
+        "Every cog and clasp shall find its proper partner.",
+        "Hammer and needle, spindle and wheel, / work for me quickly in timber and steel.",
+        "Measure it once and measure it twice, / then fit it together, exact and precise.",
+        "Put this one here and put that one there, / and finish the work with a flourish and flair."
+      ]
+    }
+  },
+  "glyphs": {
+    "projectile": [
+      "Fly from my hand, swift as an arrow loosed at dawn.",
+      "Leave my palm and find your mark, wherever it may hide.",
+      "I aim along my finger, and the {spell|magic} follows the line.",
+      "Go straight, go true, bright bolt of mine, / and never waver from the line.",
+      "I point my hand, I choose the place, / now cross the {empty|open} air and race."
+    ],
+    "touch": [
+      "Let whatever my fingers touch know the weight of my will.",
+      "Through skin and glove and fingertip, the power passes over.",
+      "I reach out my hand, and what I touch / will feel the magic in my clutch."
+    ],
+    "self": [
+      "Turn inward, magic, and make your home within my bones.",
+      "I am the target, the vessel, and the {cup|bowl} you must fill.",
+      "Come settle in my blood and bone, / for this enchantment is my own."
+    ],
+    "pantomime": [
+      "In empty air I shape the thing that is not there.",
+      "My hands draw a wall that only magic can see."
+    ],
+    "underfoot": [
+      "Sink through my heels and into the listening earth.",
+      "Beneath the soles of both my boots, / run down, my magic, like the roots."
+    ],
+    "explosion": [
+      "I call the thunder that broke the mountain in two.",
+      "Gather in one small seed, and then burst like a dying star.",
+      "I hold a sleeping blast, and with this word I wake it.",
+      "One spark, one breath, and then the {mighty|dreadful} roar, / and what was here will be no more."
+    ],
+    "firework": [
+      "Paint the heavens red and gold with your crackling flowers.",
+      "Whistle up and scatter wide, / with every color tucked inside."
+    ],
+    "burst": [
+      "Bloom outward in a perfect globe and touch all things at once."
+    ],
+    "earthshake": [
+      "Shake, you sleeping plains, until the fence posts dance.",
+      "The bedrock groans, the pebbles leap, / I stir the giant from its sleep."
+    ],
+    "ignite": [
+      "I call the flame that ate the forests of the old kings.",
+      "Catch, little spark, and climb whatever you can hold.",
+      "Strike the flint and feed the flame, / and teach the tinder how to speak my name."
+    ],
+    "flare": [
+      "Let every ember leap up and become a burning tower.",
+      "You who are burning already, burn {brighter|taller} still."
+    ],
+    "smelt": [
+      "Be furnace and bellows, and melt the ore until it runs.",
+      "Soften, iron, and flow, gold, as honey from the comb."
+    ],
+    "fiery_swamp": [
+      "Drown this land in mud and flame, and let the black trees burn.",
+      "Bubble and boil, you mire of red, / and cover the green where the cattle once fed."
+    ],
+    "evaporate": [
+      "Rise as steam, you puddles and pools, and leave the ground dry."
+    ],
+    "freeze": [
+      "Let winter walk here early and turn the rivers to glass.",
+      "Stand still, you waters, and wear a coat of ice."
+    ],
+    "cold_snap": [
+      "Bite down, bitter frost, and do not let go.",
+      "One sudden chill, one icy sting, / as if there never was a spring."
+    ],
+    "lightning": [
+      "Split the dark clouds open and send down the white fire.",
+      "I raise one finger, and the sky reaches down to meet it.",
+      "Crooked and quick, a blade of light, / come carve your name across the night."
+    ],
+    "gust": [
+      "Rise, great wind, and scatter all that stands before me."
+    ],
+    "wind_shear": [
+      "Sharpen yourself, thin air, and cut like a {razor|sickle}."
+    ],
+    "wind_burst": [
+      "Hold your breath, wide sky, and then let it all out at once."
+    ],
+    "knockback": [
+      "Stand back, for nothing may hold its place before me."
+    ],
+    "break": [
+      "What was built shall crumble, stone by stubborn stone.",
+      "Come loose, you bricks, and forget how you were joined."
+    ],
+    "crush": [
+      "Grind the proud rock down until it is only sand."
+    ],
+    "cut": [
+      "Part cleanly, as cloth before the tailor's shears."
+    ],
+    "fell": [
+      "Timber, bow down from your crown to your roots."
+    ],
+    "exchange": [
+      "Let this become that, and let no one see the trade."
+    ],
+    "harm": [
+      "Let my enemies feel every wound they ever gave."
+    ],
+    "wither": [
+      "Fade, bright rose, and let the black rot climb your stem."
+    ],
+    "hex": [
+      "I lay a crooked curse on you, and no prayer shall lift it."
+    ],
+    "fangs": [
+      "Open, you hungry jaws, and snap shut from below."
+    ],
+    "heal": [
+      "Mend what is torn, and warm what has grown cold.",
+      "Close, you cruel wounds, and leave no scar behind.",
+      "Bone to bone and skin to skin, / let the gentle light come in."
+    ],
+    "grow": [
+      "Wake, sleeping seed, and drink deep of the green spring.",
+      "Reach for the sun, you little shoots, and do not be shy."
+    ],
+    "harvest": [
+      "The grain is golden, and the basket is ready."
+    ],
+    "infuse": [
+      "Soak into the grain of things, as {tea|wine} into linen."
+    ],
+    "conjure_water": [
+      "Come up, clear water, from the wells beneath the world."
+    ],
+    "bubble": [
+      "Rise, round and {shining|trembling}, and carry them off their feet."
+    ],
+    "light": [
+      "Shine out, small star, and send the shadows running.",
+      "I hang a lantern where no hook has ever been."
+    ],
+    "sense_magic": [
+      "Show me the secret glimmer beneath the plain surface."
+    ],
+    "dispel": [
+      "Unravel, you borrowed charms, and return to nothing."
+    ],
+    "invisibility": [
+      "Look away, you watching eyes, for there is no one here."
+    ],
+    "phantom_block": [
+      "Be solid for a while, you ghost of a stone."
+    ],
+    "intangible": [
+      "Become as mist, and let the world pass through you."
+    ],
+    "prestidigitation": [
+      "A little glitter and a little smoke, for the pleasure of it."
+    ],
+    "summon_decoy": [
+      "Stand there, my double, and let them chase the wrong face."
+    ],
+    "launch": [
+      "Let the ground let go, and let the sky take hold."
+    ],
+    "leap": [
+      "Lend me the legs of the stag and the heart of the hawk."
+    ],
+    "glide": [
+      "Spread beneath me, gentle air, and bear me onward."
+    ],
+    "slowfall": [
+      "Drift down like a feather that has nowhere to be."
+    ],
+    "blink": [
+      "Fold the road in half and carry me across it."
+    ],
+    "bounce": [
+      "Spring back from the floor, and laugh at every fall."
+    ],
+    "toss": [
+      "Tumble out of my pack and through the {empty|open} air."
+    ],
+    "pull": [
+      "Come to me, for no distance is wide enough to hide you."
+    ],
+    "gravity": [
+      "Fall, all of you, for the earth is calling its children home."
+    ],
+    "snare": [
+      "Roots and ropes, wind round their ankles and hold."
+    ],
+    "orbit": [
+      "Circle me, faithful sparks, as moons around a world."
+    ],
+    "wall": [
+      "Stand up straight, my magic, and be a rampart."
+    ],
+    "rune": [
+      "I carve this sign in chalk, and I leave it to wait."
+    ],
+    "summon_wolves": [
+      "Run to me, grey brothers, with the moonlight in your teeth."
+    ],
+    "summon_undead": [
+      "Dig yourselves out, old soldiers, for the war is not over."
+    ],
+    "summon_steed": [
+      "Gallop out of the mist, my good horse, already saddled."
+    ],
+    "summon_vex": [
+      "Come, spiteful little wings, and bring your tiny swords."
+    ],
+    "animate_block": [
+      "Get up and walk, you lump of stone, for I have work for you."
+    ],
+    "delay": [
+      "Wait, patient magic, until the proper moment comes."
+    ],
+    "linger": [
+      "Stay a while upon this ground and do not wander off."
+    ],
+    "reset": [
+      "Return to the beginning, and let us start afresh."
+    ],
+    "rewind": [
+      "Walk backward, you moments, in the tracks you left."
+    ],
+    "interact": [
+      "Turn, you handles and levers, as if my own hand were on you."
+    ],
+    "place_block": [
+      "Set the stone where I am looking, and set it straight."
+    ],
+    "pickup": [
+      "Come up off the floor, you treasures, and into my pack."
+    ],
+    "redstone_signal": [
+      "Run, red pulse, along the wire and wake the machine."
+    ],
+    "ender_inventory": [
+      "Open, far chest, though a thousand miles lie between us."
+    ],
+    "name": [
+      "I give you a name, and you will answer to it."
+    ],
+    "rotate": [
+      "Turn about, and face the way I tell you."
+    ],
+    "amplify": [
+      "Stronger than iron, stronger than oak, my power grows.",
+      "Pour the strength of ten storms into a single breath.",
+      "Let the bones of giants lend their weight to mine.",
+      "I feed this magic all my hope and all my joy.",
+      "Double the drumbeat, and then double it once more.",
+      "Fiercer than lions and prouder than kings, / carry the force that a hurricane brings.",
+      "Louder and prouder and stronger it grows, / as deep as a river when all the snow goes.",
+      "Heap up the power, and heap it up high, / until it is pressing its back to the sky.",
+      "Not by a little, but more, and then more, / until it is greater than ever before.",
+      "Harder than diamond, sharper than thorn, / the mightiest magic that ever was born.",
+      "Swell like a river that has swallowed the spring rains.",
+      "Whatever you were before, be seven times that now.",
+      "Lift your voice, small power, until you fill the whole hall.",
+      "Climb, my magic, from a murmur to a mighty chorus.",
+      "Rise like the tide and mount like the dawn, / until every trace of your weakness is gone."
+    ],
+    "aoe": [
+      "Wider than the valley, let this power spread.",
+      "Reach past the river, past the road, past the last lonely farm.",
+      "Its shadow shall cover the fields from fence to fence.",
+      "Open like a flower whose petals are the four horizons.",
+      "Roll outward, as ripples run from a pebble in still water.",
+      "Leave no corner of this land untouched by my voice.",
+      "Stretch from the eastern sunrise to the western sea.",
+      "The circle grows until no eye can see its edge.",
+      "Spill over every wall and through every open gate.",
+      "Carry the magic beyond the border of the map.",
+      "As far as the bell can be heard, let the magic go.",
+      "North, south, east, and west, you all belong to me now.",
+      "Over the meadow and over the town, / spread like the hem of a queen's wedding gown.",
+      "Farther than falcons and farther than sight, / wide as the wings of the oncoming night.",
+      "Unroll like a carpet, unfold like a sail, / and cover the hill and the wood and the vale.",
+      "From shore to shore and coast to coast, / go farther than any map can boast.",
+      "To every side and all around, / claim every inch of open ground.",
+      "Broad as a kingdom and broader again, / sweep over the forest and flood through the glen."
+    ],
+    "extend_time": [
+      "Let this moment stretch as long as a summer evening.",
+      "Hold fast, and do not fade until I give you leave.",
+      "Outlast the candle, the night, and the coming morning.",
+      "Last through the evening and last through the day, / and linger long after I've wandered away."
+    ],
+    "duration_down": [
+      "Be brief, my magic, as a spark that leaps and dies."
+    ],
+    "accelerate": [
+      "Faster than rumor, faster than falling, let it run.",
+      "Outpace the wind and leave the thunder behind.",
+      "Quick as a whisper and quick as a hare, / be gone from my hand and already be there."
+    ],
+    "decelerate": [
+      "Slowly now, slowly, as honey leaves the spoon."
+    ],
+    "split": [
+      "Let one become many, as a river becomes a hundred streams.",
+      "Break apart, bright magic, and strike from every side.",
+      "One into two, and then two into four, / and each of them calling for several more."
+    ],
+    "pierce": [
+      "Pass through all that stands in your way, and pass through again.",
+      "Let no door be thick enough to stop you.",
+      "In at the front and out at the back, / like a needle through cloth on a tailor's rack."
+    ],
+    "dampen": [
+      "Softly, my magic, and keep half your strength asleep."
+    ],
+    "sensitive": [
+      "Tread lightly, and feel what others would pass by."
+    ],
+    "randomize": [
+      "Roll, you dice of heaven, and surprise even me."
+    ],
+    "extract": [
+      "Lift it out whole, with not a scratch upon it."
+    ],
+    "fortune": [
+      "Smile on me, lady luck, and fill both my hands."
+    ],
+    "craft": [
+      "Join, you scattered pieces, into the thing I have in mind."
+    ],
+    "wololo": [
+      "Change your colors, and forget which side you were on."
+    ]
+  }
+}

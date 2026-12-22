@@ -2,10 +2,13 @@ package com.hollingsworth.arsnouveau.client.voice;
 
 import com.hollingsworth.arsnouveau.api.spell.AbstractSpellPart;
 import com.hollingsworth.arsnouveau.common.spell.incantation.IncantationText;
+import com.hollingsworth.arsnouveau.common.spell.incantation.RhymeStyle;
+import com.hollingsworth.arsnouveau.setup.config.Config;
 import com.hollingsworth.arsnouveau.setup.config.ServerConfig;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.Button;
+import net.minecraft.client.gui.components.CycleButton;
 import net.minecraft.client.gui.components.MultiLineEditBox;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.network.chat.CommonComponents;
@@ -14,6 +17,7 @@ import org.apache.logging.log4j.LogManager;
 
 import java.io.IOException;
 import java.util.List;
+import java.util.concurrent.ThreadLocalRandom;
 
 /**
  * Lets a player read and rewrite the incantation of a grand spell.
@@ -22,6 +26,7 @@ public class GrandIncantationScreen extends Screen {
     private static final int MARGIN = 20;
     private static final int MAX_WIDTH = 400;
     private static final int CHARACTER_LIMIT = 16_000;
+    private static final int BUTTON_GAP = 5;
 
     private final Screen parent;
     private final List<AbstractSpellPart> recipe;
@@ -29,6 +34,8 @@ public class GrandIncantationScreen extends Screen {
     private final int requiredWords;
 
     private String text;
+    /** Which of the many possible generated texts to show. */
+    private long variation;
     private Component status = Component.empty();
     private MultiLineEditBox editor;
     private Button saveButton;
@@ -49,21 +56,45 @@ public class GrandIncantationScreen extends Screen {
         editor = addRenderableWidget(new MultiLineEditBox(font, left, 36, boxWidth, height - 90, Component.empty(), title));
         editor.setCharacterLimit(CHARACTER_LIMIT);
 
-        int buttonWidth = (boxWidth - 10) / 3;
+        int buttonWidth = (boxWidth - 3 * BUTTON_GAP) / 4;
         int buttonTop = height - 34;
         saveButton = addRenderableWidget(Button.builder(Component.translatable("ars_nouveau.incantation.editor_save"), b -> save(text))
                 .bounds(left, buttonTop, buttonWidth, 20).build());
         Button reset = addRenderableWidget(Button.builder(Component.translatable("ars_nouveau.incantation.editor_reset"), b -> {
-            editor.setValue(GrandIncantations.written(recipe, requiredWords));
-        }).bounds(left + buttonWidth + 5, buttonTop, buttonWidth, 20).build());
+            variation = ThreadLocalRandom.current().nextLong();
+            showWritten();
+        }).bounds(left + buttonWidth + BUTTON_GAP, buttonTop, buttonWidth, 20).build());
         reset.active = ServerConfig.ALLOW_PLAYER_INCANTATIONS.get();
+        addRenderableWidget(CycleButton.<RhymeStyle>builder(style -> Component.translatable(style.translationKey()))
+                .withValues(RhymeStyle.values())
+                .withInitialValue(Config.INCANTATION_RHYMES.get())
+                .create(left + 2 * (buttonWidth + BUTTON_GAP), buttonTop, buttonWidth, 20,
+                        Component.translatable("ars_nouveau.incantation.rhymes"), (button, style) -> setRhymes(style)));
         addRenderableWidget(Button.builder(CommonComponents.GUI_CANCEL, b -> onClose())
-                .bounds(left + 2 * (buttonWidth + 5), buttonTop, buttonWidth, 20).build());
+                .bounds(left + 3 * (buttonWidth + BUTTON_GAP), buttonTop, buttonWidth, 20).build());
 
         editor.setValueListener(this::onTextChanged);
-        editor.setValue(text);
+        show(text);
+    }
+
+    private void show(String value) {
+        editor.setValue(value);
         editor.mouseScrolled(0, 0, 0, CHARACTER_LIMIT); // Start at the top, as setting the text jumps to its end
-        onTextChanged(text);
+        onTextChanged(value);
+    }
+
+    private void showWritten() {
+        show(GrandIncantations.written(recipe, spellName, requiredWords, variation));
+    }
+
+    private void setRhymes(RhymeStyle style) {
+        // Words the player wrote or changed are left alone
+        boolean generated = text.equals(GrandIncantations.written(recipe, spellName, requiredWords, variation));
+        Config.INCANTATION_RHYMES.set(style);
+        Config.INCANTATION_RHYMES.save();
+        if (generated) {
+            showWritten();
+        }
     }
 
     private void onTextChanged(String value) {
@@ -80,7 +111,7 @@ public class GrandIncantationScreen extends Screen {
 
     private void save(String value) {
         try {
-            boolean unchanged = value.trim().equals(GrandIncantations.written(recipe, requiredWords));
+            boolean unchanged = value.trim().equals(GrandIncantations.written(recipe, spellName, requiredWords, 0));
             GrandIncantations.set(spellName, unchanged ? null : value);
             onClose();
         } catch (IOException e) {
