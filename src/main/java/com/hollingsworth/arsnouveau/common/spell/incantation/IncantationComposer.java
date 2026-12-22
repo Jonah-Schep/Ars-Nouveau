@@ -30,6 +30,7 @@ public final class IncantationComposer {
             Map.entry("underfoot", "Sink through my heels and into the listening earth."),
             Map.entry("explosion", "I call the thunder that broke the mountain in two."),
             Map.entry("ignite", "I call the flame that ate the forests of the old kings."),
+            Map.entry("fiery_swamp", "Drown this land in mud and flame, and let the black trees burn."),
             Map.entry("flare", "Let every ember leap up and become a burning tower."),
             Map.entry("break", "What was built shall crumble, stone by stubborn stone."),
             Map.entry("crush", "Grind the proud rock down until it is only sand."),
