@@ -95,6 +95,7 @@ public class GuiSpellBook extends SpellSlottedScreen {
     public long timeOpened;
     GlyphFormatter glyphFormatter;
     private Button incantationButton;
+    private Button allGlyphsButton;
 
 
     public GuiSpellBook(InteractionHand hand) {
@@ -171,11 +172,15 @@ public class GuiSpellBook extends SpellSlottedScreen {
         searchBar.setSuggestion(Component.translatable("ars_nouveau.spell_book_gui.search").getString());
         searchBar.setResponder(this::onSearchChanged);
 
+        // Keep a name that is not saved yet when coming back from another screen
+        String currentName = spellNameBox == null ? caster.getSpellName(selectedSpellSlot) : spellNameBox.getValue();
         spellNameBox = new EnterTextField(minecraft.font, bookLeft + 16, bookBottom - 13);
 
-        spellNameBox.setValue(caster.getSpellName(selectedSpellSlot));
+        spellNameBox.setValue(currentName);
         incantationButton = addRenderableWidget(Button.builder(Component.empty(), b -> openIncantationEditor())
-                .bounds(bookLeft + 45, Math.max(0, bookTop - 24), 200, 18).build());
+                .bounds(bookLeft, Math.max(0, bookTop - 24), 204, 18).build());
+        allGlyphsButton = addRenderableWidget(Button.builder(Component.empty(), b -> Minecraft.getInstance().setScreen(new SpellGlyphsScreen(this)))
+                .bounds(bookLeft + 208, Math.max(0, bookTop - 24), 82, 18).build());
         spellNameBox.setResponder(name -> updateIncantationButton());
         addRenderableWidget(spellNameBox);
         addRenderableWidget(searchBar);
@@ -338,6 +343,11 @@ public class GuiSpellBook extends SpellSlottedScreen {
         if (words > 0) {
             Minecraft.getInstance().setScreen(new GrandIncantationScreen(this, getSpell().unsafeList(), spellNameBox.getValue(), words));
         }
+    }
+
+    private void updateAllGlyphsButton() {
+        allGlyphsButton.visible = getExtraGlyphSlots() > 0;
+        allGlyphsButton.setMessage(Component.translatable("ars_nouveau.spell_glyphs.open", spell.stream().filter(Objects::nonNull).count()));
     }
 
     private void updateIncantationButton() {
@@ -768,6 +778,7 @@ public class GuiSpellBook extends SpellSlottedScreen {
 
         this.validationErrors = errors;
         updateIncantationButton();
+        updateAllGlyphsButton();
 
         for (CraftingButton craftingButton : craftingCells) {
             craftingButton.setAugmenting(null);
