@@ -1,202 +1,231 @@
 package com.hollingsworth.arsnouveau.common.spell.incantation;
 
 import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.HashSet;
 import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
+import java.util.SplittableRandom;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 
 /**
- * Writes an incantation for a spell from the glyphs it contains. The same spell always gets the same words.
+ * Writes an incantation for a spell from the glyphs it contains. Each verse is picked for having the fewest words
+ * that were already used. The same spell, style and variation always get the same words, so that a player can learn them.
  * The text is English because that is the language the speech model understands.
  */
 public final class IncantationComposer {
-    private static final List<String> OPENINGS = List.of(
-            "Hear me, ancient powers, and wake from your sleep.",
-            "By root and star and rising tide, I begin.",
-            "I open the old book and speak its first word.",
-            "Silence, all the world, for I am speaking now.");
-    private static final List<String> CLOSINGS = List.of(
-            "By my word, let it be done.",
-            "The circle is closed, and the spell is cast.",
-            "This is my command, and it is finished.",
-            "So I have spoken, and so it shall be.");
+    private static final VerseLibrary LIBRARY = VerseLibrary.load();
+    private static final Pattern CHOICE = Pattern.compile("\\{([^}]*)}");
+    /** Shorter incantations have no room for an opening, and go straight to what the spell does. */
+    private static final int WORDS_FOR_OPENING = 28;
+    /** Shorter incantations leave out the verses about where the spell goes. */
+    private static final int WORDS_FOR_FORMS = 45;
+    /** How far a verse may go past the required length if a shorter one is available. */
+    private static final int MAX_OVERSHOOT = 8;
+    /** Repeating a word such as "fire" is noticed. Repeating one such as "the" is not. */
+    private static final int SHORTEST_NOTICED_WORD = 4;
+    private static final Set<String> UNNOTICED_WORDS = Set.of(
+            "that", "this", "with", "from", "into", "upon", "your", "mine", "they", "them", "their", "then", "than",
+            "what", "when", "where", "have", "will", "shall", "were", "been", "every", "through", "before", "over");
+    /** Verses that all start with "Let" sound repetitive even if the rest is different. */
+    private static final double SAME_START_PENALTY = 0.25;
+    /** Lets verses that are almost equally good trade places between variations. */
+    private static final double RANDOMNESS = 0.5;
 
-    /** Keyed by glyph id without the "glyph_" prefix. */
-    private static final Map<String, String> GLYPH_VERSES = Map.ofEntries(
-            Map.entry("projectile", "Fly from my hand, swift as an arrow loosed at dawn."),
-            Map.entry("touch", "Let whatever my fingers touch know the weight of my will."),
-            Map.entry("self", "Turn inward, magic, and make your home within my bones."),
-            Map.entry("underfoot", "Sink through my heels and into the listening earth."),
-            Map.entry("explosion", "I call the thunder that broke the mountain in two."),
-            Map.entry("ignite", "I call the flame that ate the forests of the old kings."),
-            Map.entry("fiery_swamp", "Drown this land in mud and flame, and let the black trees burn."),
-            Map.entry("flare", "Let every ember leap up and become a burning tower."),
-            Map.entry("break", "What was built shall crumble, stone by stubborn stone."),
-            Map.entry("crush", "Grind the proud rock down until it is only sand."),
-            Map.entry("launch", "Let the ground let go, and let the sky take hold."),
-            Map.entry("gust", "Rise, great wind, and scatter all that stands before me."),
-            Map.entry("knockback", "Stand back, for nothing may hold its place before me."),
-            Map.entry("pull", "Come to me, for no distance is wide enough to hide you."),
-            Map.entry("lightning", "Split the dark clouds open and send down the white fire."),
-            Map.entry("freeze", "Let winter walk here early and turn the rivers to glass."),
-            Map.entry("cold_snap", "Bite down, bitter frost, and do not let go."),
-            Map.entry("harm", "Let my enemies feel every wound they ever gave."),
-            Map.entry("heal", "Mend what is torn, and warm what has grown cold."),
-            Map.entry("light", "Shine out, small star, and send the shadows running."),
-            Map.entry("blink", "Fold the road in half and carry me across it."),
-            Map.entry("leap", "Lend me the legs of the stag and the heart of the hawk."),
-            Map.entry("glide", "Spread beneath me, gentle air, and bear me onward."),
-            Map.entry("delay", "Wait, patient magic, until the proper moment comes."),
-            Map.entry("linger", "Stay a while upon this ground and do not fade."),
-            Map.entry("grow", "Wake, sleeping seed, and drink deep of the green spring."),
-            Map.entry("conjure_water", "Come up, clear water, from the wells beneath the world."));
+    private final SplittableRandom random;
+    private final RhymeStyle style;
+    private final int requiredWords;
+    private final List<String> lines = new ArrayList<>();
+    private final Set<String> usedVerses = new HashSet<>();
+    private final Map<String, Integer> usedWords = new HashMap<>();
+    private final Map<String, Integer> usedStarts = new HashMap<>();
+    private int words;
 
-    private static final List<String> UNKNOWN_GLYPH_VERSES = List.of(
-            "I name you, %s, and I bid you answer me.",
-            "Let the craft of %s flow through this working.",
-            "Come forth, %s, from the pages where you were written.",
-            "Old masters of %s, stand here beside me.");
-
-    private static final Map<String, List<String>> AUGMENT_VERSES = Map.of(
-            "amplify", List.of(
-                    "Stronger than iron, stronger than stone, let this power grow.",
-                    "Pour the strength of ten storms into a single breath.",
-                    "Let the bones of giants lend their weight to mine.",
-                    "Burn hotter than the forge where the first swords were made.",
-                    "I feed this magic all my anger and all my joy.",
-                    "Double the drumbeat, and then double it once more.",
-                    "No shield shall turn it, and no armor shall slow it.",
-                    "Let it strike like the hammer of a falling moon.",
-                    "I have paid the heavy price, so give me the heavy blow.",
-                    "Sharpen its edge upon the teeth of the mountain.",
-                    "Let kings tremble in their beds when they hear it coming."),
-            "aoe", List.of(
-                    "Wider than the valley, let this power spread.",
-                    "Reach past the river, past the road, past the last lonely farm.",
-                    "Let its shadow cover the fields from fence to fence.",
-                    "Open like a flower whose petals are the four horizons.",
-                    "Roll outward, as ripples run from a stone in still water.",
-                    "Leave no corner of this land untouched by my voice.",
-                    "Stretch from the eastern sunrise to the western sea.",
-                    "Let the circle grow until no eye can see its edge.",
-                    "Spill over every wall and through every open gate.",
-                    "Carry the sparks beyond the border of the map.",
-                    "As far as the bell can be heard, let the magic go."),
-            "extend_time", List.of(
-                    "Let this moment stretch as long as a summer evening.",
-                    "Hold fast, and do not fade until I give you leave.",
-                    "Outlast the candle, the night, and the coming morning."),
-            "accelerate", List.of(
-                    "Faster than rumor, faster than falling, let it run.",
-                    "Outpace the wind and leave the thunder behind."),
-            "split", List.of(
-                    "Let one become many, as a river becomes a hundred streams.",
-                    "Break apart, bright magic, and strike from every side."),
-            "pierce", List.of(
-                    "Pass through all that stands in your way, and pass through again.",
-                    "Let no door be thick enough to stop you."));
-
-    private static final List<String> GENERAL_VERSES = List.of(
-            "I have walked the long road to stand upon this ground.",
-            "Seven winters I carried these words beneath my ribs.",
-            "Let the stars lean close, for they will want to listen.",
-            "The owl knows my name, and so does the deep black lake.",
-            "I ask no favor, for this debt was owed to me.",
-            "Let the caves below repeat each word I say.",
-            "My teacher whispered this to me beside a dying fire.",
-            "Every raven on the rooftop has gone quiet now.",
-            "I draw the first circle in salt and the second in ash.",
-            "The ink is dry, the moon is high, and my hand is steady.",
-            "Neither gold nor sorrow shall turn me from my purpose.",
-            "Let the dust remember when it was a city.",
-            "I hold the thread that ties the tide to the moon.",
-            "There is a door behind the wind, and I have found the key.",
-            "The mountain bows its head, and the forest holds its breath.",
-            "I speak for the ones who wrote these pages before me.",
-            "Turn, great wheel of heaven, and grind the hours small.",
-            "Let every clock in every tower stop and wait for me.",
-            "I was a child when I first dreamed of this day.",
-            "Now the dream has teeth, and wings, and a voice like mine.",
-            "Bring me the hush that comes before the avalanche.",
-            "Bring me the heat that sleeps at the center of the world.",
-            "What was hidden shall be seen by the light of my working.",
-            "What was cold shall burn, and what was still shall move.",
-            "I bind it with my breath and I aim it with my eye.",
-            "Let no tongue unsay what mine has said tonight.",
-            "Old serpent under the sea, lift up your heavy head.",
-            "Old lantern above the clouds, pour out your silver oil.",
-            "The price is written, the price is weighed, the price is paid.",
-            "Listen, for I will not say this a second time.",
-            "All the roads of the world are leading to this place.",
-            "I feel the magic gather like rain behind a dam.",
-            "Soon the dam will break, and nothing will be the same.",
-            "Let songs be sung of this in halls not yet built.",
-            "I set my name upon it, as a seal upon a letter.",
-            "Go now, for the waiting is over and the way is clear.");
-
-    private IncantationComposer() {
+    private IncantationComposer(List<String> glyphs, int requiredWords, RhymeStyle style, long variation) {
+        this.random = new SplittableRandom(glyphs.hashCode() * 31L + variation);
+        this.requiredWords = requiredWords;
+        this.style = style;
     }
 
     /**
      * @param glyphs        glyph ids in the order they appear in the spell, such as "glyph_ignite"
+     * @param spellName     the last thing to be said. May be blank.
      * @param requiredWords the fewest words the result may have
+     * @param variation     any number. Different ones give different words for the same spell.
      */
-    public static String compose(List<String> glyphs, int requiredWords) {
-        return extend("", glyphs, requiredWords);
+    public static String compose(List<String> glyphs, String spellName, int requiredWords, RhymeStyle style, long variation) {
+        int words = requiredWords - IncantationText.countWords(spellName);
+        return endWithName(new IncantationComposer(glyphs, words, style, variation).write("", glyphs), spellName);
     }
 
-    /** Adds verses to the end of a text until it is long enough. Returns the text unchanged if it already is. */
-    public static String extend(String text, List<String> glyphs, int requiredWords) {
-        if (!text.isBlank() && IncantationText.countWords(text) >= requiredWords) {
+    /** Makes a text end with the spell's name, and adds verses before that if it is not long enough. */
+    public static String extend(String text, List<String> glyphs, String spellName, int requiredWords, RhymeStyle style) {
+        if (text.isBlank()) {
+            return compose(glyphs, spellName, requiredWords, style, 0);
+        }
+        String named = endWithName(text.trim(), spellName);
+        if (IncantationText.countWords(named) >= requiredWords) {
+            return named;
+        }
+        int words = requiredWords - IncantationText.countWords(spellName);
+        return endWithName(new IncantationComposer(glyphs, words, style, 0).write(withoutName(text.trim(), spellName), glyphs), spellName);
+    }
+
+    private static String endWithName(String text, String spellName) {
+        String name = spellName.trim();
+        if (IncantationText.countWords(name) == 0 || !withoutName(text, name).equals(text)) {
             return text;
         }
-        int seed = Math.floorMod(glyphs.hashCode(), 1000);
-        String closing = pick(CLOSINGS, seed);
-        List<String> lines = new ArrayList<>();
-        lines.add(text.isBlank() ? pick(OPENINGS, seed) : text.trim());
+        return text + " " + name + (Character.isLetterOrDigit(name.charAt(name.length() - 1)) ? "!" : "");
+    }
 
-        int words = IncantationText.countWords(lines.getFirst()) + IncantationText.countWords(closing);
-        List<String> verses = verses(glyphs, seed);
+    /** Removes the spell's name from the end of a text, if it is there. */
+    private static String withoutName(String text, String spellName) {
+        String[] textWords = text.split("\\s+");
+        int nameLength = spellName.trim().split("\\s+").length;
+        if (IncantationText.countWords(spellName) == 0 || textWords.length < nameLength) {
+            return text;
+        }
+        List<String> start = List.of(textWords).subList(0, textWords.length - nameLength);
+        List<String> end = List.of(textWords).subList(textWords.length - nameLength, textWords.length);
+        boolean named = IncantationText.normalize(String.join(" ", end)).equals(IncantationText.normalize(spellName));
+        return named ? String.join(" ", start) : text;
+    }
+
+    private String write(String start, List<String> glyphIds) {
+        List<String> glyphs = new LinkedHashSet<>(glyphIds).stream().map(id -> id.replaceFirst("^glyph_", "")).toList();
+        // Chosen first so that the words needed for it are known, and so that no other verse uses its words.
+        String closing = choose(allowed(LIBRARY.closing()), requiredWords / 3);
+        remember(closing);
+        if (!start.isEmpty()) {
+            add(start);
+        } else if (requiredWords >= WORDS_FOR_OPENING) {
+            add(choose(allowed(LIBRARY.opening()), requiredWords / 3));
+        }
+
+        boolean skipForms = requiredWords < WORDS_FOR_FORMS && glyphs.stream().anyMatch(glyph -> !LIBRARY.isForm(glyph));
+        for (String glyph : glyphs) {
+            if (words < requiredWords && !(skipForms && LIBRARY.isForm(glyph))) {
+                add(choose(glyphVerses(glyph), remaining()));
+            }
+        }
+        List<List<String>> pools = pools(glyphs);
         for (int i = 0; words < requiredWords; i++) {
-            String verse = verses.get(i % verses.size());
-            lines.add(verse);
-            words += IncantationText.countWords(verse);
+            List<String> pool = pools.get(i % pools.size());
+            if (!usedVerses.containsAll(pool)) {
+                add(choose(pool, remaining()));
+            } else if (pools.stream().allMatch(usedVerses::containsAll)) {
+                usedVerses.clear(); // Only the longest incantations a server can ask for get here
+            }
         }
         lines.add(closing);
         return String.join(" ", lines);
     }
 
-    /** Every verse that suits these glyphs, most relevant first. */
-    private static List<String> verses(List<String> glyphs, int seed) {
-        Set<String> actions = new LinkedHashSet<>();
-        List<List<String>> pools = new ArrayList<>();
-        for (String glyph : new LinkedHashSet<>(glyphs)) {
-            String id = glyph.replaceFirst("^glyph_", "");
-            if (AUGMENT_VERSES.containsKey(id)) {
-                pools.add(AUGMENT_VERSES.get(id));
-            } else if (GLYPH_VERSES.containsKey(id)) {
-                actions.add(GLYPH_VERSES.get(id));
-            } else {
-                actions.add(pick(UNKNOWN_GLYPH_VERSES, actions.size()).formatted(id.replace('_', ' ')));
+    /** The groups of verses to take from in turn once every glyph has been named. */
+    private List<List<String>> pools(List<String> glyphs) {
+        Set<List<String>> pools = new LinkedHashSet<>();
+        Set<String> covered = new HashSet<>(); // Glyphs with enough verses in their theme, so their own few need no repeating
+        boolean harsh = false;
+        for (VerseLibrary.Theme theme : LIBRARY.themes().values()) {
+            if (glyphs.stream().anyMatch(theme.glyphs()::contains)) {
+                pools.add(allowed(theme.verses()));
+                covered.addAll(theme.glyphs());
+                harsh |= theme.harsh();
             }
         }
-        pools.add(GENERAL_VERSES);
-
-        // Take from each pool in turn so that one kind of verse does not dominate.
-        List<String> verses = new ArrayList<>(actions);
-        int longest = pools.stream().mapToInt(List::size).max().orElse(0);
-        for (int i = 0; i < longest; i++) {
-            for (List<String> pool : pools) {
-                if (i < pool.size()) {
-                    verses.add(pick(pool, i + seed));
+        for (String glyph : glyphs) {
+            if (!covered.contains(glyph)) {
+                List<String> verses = new ArrayList<>(glyphVerses(glyph));
+                if (harsh && glyph.equals("amplify")) {
+                    verses.addAll(allowed(LIBRARY.harsh()));
                 }
+                pools.add(verses);
             }
         }
-        return verses;
+        pools.add(allowed(LIBRARY.general()));
+        return List.copyOf(pools);
     }
 
-    private static String pick(List<String> options, int index) {
-        return options.get(index % options.size());
+    /** Leaves out the couplets if the player does not want any rhymes. */
+    private List<String> allowed(List<String> verses) {
+        return style == RhymeStyle.NEVER ? verses.stream().filter(verse -> !VerseLibrary.isCouplet(verse)).toList() : verses;
+    }
+
+    private List<String> glyphVerses(String glyph) {
+        List<String> verses = LIBRARY.glyphs().get(glyph);
+        return verses != null ? allowed(verses) : LIBRARY.unknown().stream().map(verse -> verse.formatted(glyph.replace('_', ' '))).toList();
+    }
+
+    private int remaining() {
+        return requiredWords - words + MAX_OVERSHOOT;
+    }
+
+    private void add(String line) {
+        lines.add(line);
+        remember(line);
+    }
+
+    private void remember(String line) {
+        words += IncantationText.countWords(line);
+        noticedWords(line).forEach(word -> usedWords.merge(word, 1, Integer::sum));
+        usedStarts.merge(firstWord(line), 1, Integer::sum);
+    }
+
+    /** Picks the freshest unused verse of at most this many words, or the shortest one if they are all longer. */
+    private String choose(List<String> pool, int maxWords) {
+        boolean wantCouplet = random.nextDouble() < style.coupletChance;
+        String best = null;
+        String bestLine = null;
+        double bestScore = Double.MAX_VALUE;
+        for (String verse : pool) {
+            String line = fill(verse);
+            boolean couplet = VerseLibrary.isCouplet(verse);
+            int excess = Math.max(0, IncantationText.countWords(line) - maxWords);
+            // Each of these matters more than everything after it.
+            double score = (usedVerses.contains(verse) ? 100_000 : 0)
+                    + excess * 100
+                    + (couplet != wantCouplet ? 10 : 0)
+                    + staleness(line)
+                    + random.nextDouble() * RANDOMNESS;
+            if (score < bestScore) {
+                best = verse;
+                bestLine = line;
+                bestScore = score;
+            }
+        }
+        usedVerses.add(best);
+        return bestLine;
+    }
+
+    private String fill(String verse) {
+        return CHOICE.matcher(verse.replace(VerseLibrary.COUPLET_BREAK, " ")).replaceAll(choice -> {
+            String[] options = choice.group(1).split("\\|");
+            return Matcher.quoteReplacement(options[random.nextInt(options.length)]);
+        });
+    }
+
+    /** 0 if none of the words were used before. */
+    private double staleness(String line) {
+        double repeats = noticedWords(line).stream().mapToInt(word -> usedWords.getOrDefault(word, 0)).sum();
+        return repeats / Math.max(1, noticedWords(line).size()) + SAME_START_PENALTY * usedStarts.getOrDefault(firstWord(line), 0);
+    }
+
+    private static Set<String> noticedWords(String line) {
+        Set<String> result = new HashSet<>();
+        for (String word : IncantationText.words(line)) {
+            if (word.length() >= SHORTEST_NOTICED_WORD && !UNNOTICED_WORDS.contains(word)) {
+                result.add(word.replaceFirst("s$", "")); // So that "storm" and "storms" count as the same
+            }
+        }
+        return result;
+    }
+
+    private static String firstWord(String line) {
+        List<String> words = IncantationText.words(line);
+        return words.isEmpty() ? "" : words.getFirst();
     }
 }

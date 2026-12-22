@@ -247,6 +247,7 @@ dependencies {
 }
 
 dependencies {
+    testImplementation 'com.google.code.gson:gson:2.10.1' // Minecraft provides it in the game
     testImplementation 'org.junit.jupiter:junit-jupiter:5.10.2'
     testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
 }
