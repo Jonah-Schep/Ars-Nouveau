@@ -72,6 +72,7 @@ public class GlyphLib {
     public static final String EffectSummonSteedID = prependGlyph("summon_steed");
     public static final String EffectDecoyID = prependGlyph("summon_decoy");
     public static final String EffectHexID = prependGlyph("hex");
+    public static final String EffectFierySwampID = prependGlyph("fiery_swamp");
     public static final String MethodUnderfootID = prependGlyph("underfoot");
     public static final String EffectGlideID = prependGlyph("glide");
     public static final String EffectOrbitID = prependGlyph("orbit");

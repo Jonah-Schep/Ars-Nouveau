@@ -99,6 +99,7 @@ public class APIRegistry {
         registerSpell(EffectSummonSteed.INSTANCE);
         registerSpell(EffectSummonDecoy.INSTANCE);
         registerSpell(EffectHex.INSTANCE);
+        registerSpell(EffectFierySwamp.INSTANCE);
         registerSpell(MethodUnderfoot.INSTANCE);
         registerSpell(EffectGlide.INSTANCE);
         registerSpell(EffectRune.INSTANCE);

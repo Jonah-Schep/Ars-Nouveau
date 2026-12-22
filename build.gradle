@@ -232,6 +232,8 @@ dependencies {
     additionalRuntimeClasspath(shade('org.apache.lucene:lucene-core:10.1.0'))
     additionalRuntimeClasspath(shade('org.apache.lucene:lucene-analysis-common:10.1.0'))
     additionalRuntimeClasspath(shade('org.apache.lucene:lucene-queryparser:10.1.0'))
+    // Local speech recognition for incantations. Not relocated, as its native code looks up classes by name.
+    additionalRuntimeClasspath(shade('io.github.givimad:whisper-jni:1.7.1'))
 //    implementation "curse.maven:immersive-engineering-231951:6506639"
 //    implementation "curse.maven:ars-additions-974408:6928685"
 //    localRuntime "curse.maven:supplementaries-412082:7326712"
@@ -242,6 +244,15 @@ dependencies {
     // Create aeronautics
 //    localRuntime "maven.modrinth:oWaK0Q19:Vzp221Un"
 //    localRuntime("dev.ryanhcode.sable:sable-neoforge-${project.minecraft_version}:${project.sable_version}") { transitive = false }
+}
+
+dependencies {
+    testImplementation 'org.junit.jupiter:junit-jupiter:5.10.2'
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+}
+
+test {
+    useJUnitPlatform()
 }
 
 jar {

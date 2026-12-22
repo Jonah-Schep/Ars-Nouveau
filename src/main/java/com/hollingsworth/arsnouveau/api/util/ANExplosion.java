@@ -83,6 +83,13 @@ public class ANExplosion extends Explosion {
         }
 
         this.toBlow.addAll(set);
+        hurtEntities();
+    }
+
+    /**
+     * Damages and pushes entities in range, without affecting blocks.
+     */
+    public void hurtEntities() {
         float f2 = this.radius * 2.0F;
         int k1 = Mth.floor(this.x - (double) f2 - 1.0D);
         int l1 = Mth.floor(this.x + (double) f2 + 1.0D);

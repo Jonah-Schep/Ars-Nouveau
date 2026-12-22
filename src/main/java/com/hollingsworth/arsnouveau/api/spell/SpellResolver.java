@@ -5,11 +5,15 @@ import com.hollingsworth.arsnouveau.api.event.EffectResolveEvent;
 import com.hollingsworth.arsnouveau.api.event.SpellCastEvent;
 import com.hollingsworth.arsnouveau.api.event.SpellCostCalcEvent;
 import com.hollingsworth.arsnouveau.api.event.SpellResolveEvent;
+import com.hollingsworth.arsnouveau.api.registry.SpellCasterRegistry;
 import com.hollingsworth.arsnouveau.api.spell.wrapped_caster.TileCaster;
 import com.hollingsworth.arsnouveau.api.util.CuriosUtil;
+import com.hollingsworth.arsnouveau.api.util.ManaUtil;
 import com.hollingsworth.arsnouveau.api.util.SpellUtil;
+import com.hollingsworth.arsnouveau.common.items.CasterTome;
 import com.hollingsworth.arsnouveau.common.network.Networking;
 import com.hollingsworth.arsnouveau.common.network.NotEnoughManaPacket;
+import com.hollingsworth.arsnouveau.common.spell.incantation.GrandSpells;
 import com.hollingsworth.arsnouveau.common.util.ANCodecs;
 import com.hollingsworth.arsnouveau.common.util.PortUtil;
 import com.hollingsworth.arsnouveau.setup.registry.CapabilityRegistry;
@@ -84,6 +88,12 @@ public class SpellResolver implements Cloneable {
     }
 
     public boolean canCast(LivingEntity entity) {
+        if (mustBeSpoken()) {
+            if (!silent && !entity.getCommandSenderWorld().isClientSide) {
+                PortUtil.sendMessageNoSpam(entity, Component.translatable("ars_nouveau.incantation.must_speak", Component.keybind("key.ars_nouveau.incantation")));
+            }
+            return false;
+        }
         // Validate the spell
         List<SpellValidationError> validationErrors = spellValidator.validate(spell.unsafeList());
 
@@ -98,6 +108,28 @@ public class SpellResolver implements Cloneable {
             }
             return false;
         }
+    }
+
+    /**
+     * Grand spells can only be cast by speaking them. Tomes are exempt, as their spells are chosen by pack makers.
+     */
+    private boolean mustBeSpoken() {
+        ItemStack tool = spellContext.getCasterTool();
+        if (GrandSpells.isChanting() || tool.getItem() instanceof CasterTome) {
+            return false;
+        }
+        AbstractCaster<?> caster = SpellCasterRegistry.from(tool);
+        return GrandSpells.isGrand(spell.unsafeList(), caster == null ? 0 : caster.getBonusGlyphSlots());
+    }
+
+    /**
+     * Grand spells would cost far more mana than anyone can hold, so speaking one takes at most a full bar.
+     */
+    private int limitGrandCost(int cost) {
+        if (GrandSpells.isChanting() && spellContext.getUnwrappedCaster() instanceof Player player) {
+            return Math.min(cost, ManaUtil.getMaxMana(player));
+        }
+        return cost;
     }
 
     protected boolean enoughMana(LivingEntity entity) {
@@ -287,7 +319,7 @@ public class SpellResolver implements Cloneable {
         SpellCostCalcEvent.Pre preEvent = new SpellCostCalcEvent.Pre(spellContext, cost);
         NeoForge.EVENT_BUS.post(preEvent);
         cost = Math.max(0, preEvent.currentCost);
-        return cost;
+        return limitGrandCost(cost);
     }
 
     public int getExpendedCost() {
@@ -295,7 +327,7 @@ public class SpellResolver implements Cloneable {
         SpellCostCalcEvent event = new SpellCostCalcEvent.Post(spellContext, cost);
         NeoForge.EVENT_BUS.post(event);
         cost = Math.max(0, event.currentCost);
-        return cost;
+        return limitGrandCost(cost);
     }
 
     /**
