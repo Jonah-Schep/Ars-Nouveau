@@ -1214,6 +1214,13 @@ public class LangDatagen extends LanguageProvider {
         add("ars_nouveau.incantation.editor_locked", "This server does not allow custom incantations");
         add("ars_nouveau.incantation.editor_open", "Grand spell: speak %s words");
         add("ars_nouveau.incantation.editor_needs_name", "Grand spell: %s words (name it to edit)");
+        add("ars_nouveau.spell_glyphs.open", "All glyphs (%s)");
+        add("ars_nouveau.spell_glyphs.count", "%s of up to %s glyphs");
+        add("ars_nouveau.spell_glyphs.insert", "Insert");
+        add("ars_nouveau.spell_glyphs.remove", "Erase");
+        add("ars_nouveau.spell_glyphs.done", "Done");
+        add("ars_nouveau.spell_glyphs.empty", "Pick a glyph on the right to put it here");
+        add("ars_nouveau.spell_glyphs.help", "Click to select, drag to move, right-click to erase");
         add("ars_nouveau.spell_book_gui.dispel", "Dispel");
         add("tooltip.ars_nouveau.master_tab", "All Items");
         add("ars_nouveau.page1.repository", "A repository can store a double chests worth of items. When named, it will display the name as a tooltip, and preserve it when dropped as an item. Useful for creating named inventory tabs with the Storage Lectern. A Repository Catalog can be used as a proxy for a chain of connected repositories, and respects filter scrolls on repositories when inserting items.");
