@@ -2,6 +2,8 @@ package com.hollingsworth.arsnouveau.setup.config;
 
 import net.neoforged.neoforge.common.ModConfigSpec;
 
+import java.util.List;
+
 public class ServerConfig {
 
     public static ModConfigSpec SERVER_CONFIG;
@@ -24,6 +26,12 @@ public class ServerConfig {
     public static ModConfigSpec.IntValue LECTERN_LINK_RANGE;
     public static ModConfigSpec.IntValue DECOR_BLOSSOM_RANGE;
     public static ModConfigSpec.IntValue PLANARIUM_UPDATE_RATE;
+
+    public static ModConfigSpec.BooleanValue ENABLE_VOICE_CASTING;
+    public static ModConfigSpec.BooleanValue ALLOW_PLAYER_INCANTATIONS;
+    public static ModConfigSpec.IntValue MIN_INCANTATION_LENGTH;
+    public static ModConfigSpec.ConfigValue<List<? extends String>> SERVER_INCANTATIONS;
+    public static ModConfigSpec.ConfigValue<List<? extends String>> BLOCKED_INCANTATIONS;
 
     static {
         ModConfigSpec.Builder SERVER_BUILDER = new ModConfigSpec.Builder();
@@ -60,6 +68,17 @@ public class ServerConfig {
         INF_SPELLS_LENGHT_MODIFIER = SERVER_BUILDER.comment("Only used if infinite spells is true, increases or decreases the spell length limit in spellbooks..").defineInRange("infiniteSpellLimit", 30, -9, 1000);
         SERVER_BUILDER.pop().push("planarium");
         PLANARIUM_UPDATE_RATE = SERVER_BUILDER.comment("The number of game ticks the planarium will batch notifying nearby players if the dimension was changed.").defineInRange("planariumUpdateRate", 5, 1, 200);
+        SERVER_BUILDER.pop();
+
+        SERVER_BUILDER.comment("Voice casting. Speech is recognized on each player's computer, so these rules are applied by the player's game.").push("incantations");
+        ENABLE_VOICE_CASTING = SERVER_BUILDER.comment("Can players cast spells by speaking?").define("enableVoiceCasting", true);
+        ALLOW_PLAYER_INCANTATIONS = SERVER_BUILDER.comment("Can players use spell names and their own phrases as incantations? If false, only the list below works.")
+                .define("allowPlayerIncantations", true);
+        MIN_INCANTATION_LENGTH = SERVER_BUILDER.comment("Fewest letters a player's incantation may have.").defineInRange("minimumLength", 3, 1, 100);
+        SERVER_INCANTATIONS = SERVER_BUILDER.comment("Incantations available to everyone, written as: phrase=spell name", "Each casts the spell with that name in the player's spell book.", "Example entry: By flame and fury=Fireball")
+                .defineListAllowEmpty("incantations", List::of, () -> "phrase=spell name", entry -> entry instanceof String s && s.indexOf('=') > 0);
+        BLOCKED_INCANTATIONS = SERVER_BUILDER.comment("Phrases players may not use as incantations.")
+                .defineListAllowEmpty("blocked", List::of, () -> "", entry -> entry instanceof String);
         SERVER_BUILDER.pop();
 
         SERVER_CONFIG = SERVER_BUILDER.build();

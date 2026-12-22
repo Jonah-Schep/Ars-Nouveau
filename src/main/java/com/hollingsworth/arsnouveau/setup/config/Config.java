@@ -77,6 +77,7 @@ public class Config {
     public static ModConfigSpec.IntValue BOOKWYRM_LIMIT;
     public static ModConfigSpec.BooleanValue GUI_TRANSPARENCY;
     public static ModConfigSpec.BooleanValue GLYPH_TOOLTIPS;
+    public static ModConfigSpec.DoubleValue INCANTATION_MATCH_THRESHOLD;
 
     private static ModConfigSpec.ConfigValue<List<? extends String>> ENTITY_LIGHT_CONFIG;
     private static ModConfigSpec.ConfigValue<List<? extends String>> ITEM_LIGHT_CONFIG;
@@ -102,6 +103,10 @@ public class Config {
         ModConfigSpec.Builder SERVER_BUILDER = new ModConfigSpec.Builder();
         ModConfigSpec.Builder CLIENT_BUILDER = new ModConfigSpec.Builder();
 
+        CLIENT_BUILDER.comment("Voice casting").push("incantations");
+        INCANTATION_MATCH_THRESHOLD = CLIENT_BUILDER.comment("How closely your speech must match an incantation, from 0 to 1. Lower this if spells are often not recognized, raise it if the wrong spell is cast.")
+                .defineInRange("matchThreshold", 0.7, 0.4, 1.0);
+        CLIENT_BUILDER.pop();
         CLIENT_BUILDER.comment("Lighting").push("lights");
         SHOW_SUPPORTER_MESSAGE = CLIENT_BUILDER.comment("Show the supporter message. This is set to false after the first time.").define("showSupporterMessage", true);
         DYNAMIC_LIGHTS_ENABLED = CLIENT_BUILDER.comment("If dynamic lights are enabled").define("lightsEnabled", false);
