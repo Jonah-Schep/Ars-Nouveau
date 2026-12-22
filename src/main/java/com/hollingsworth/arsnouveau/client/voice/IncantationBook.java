@@ -5,6 +5,8 @@ import com.google.gson.GsonBuilder;
 import com.google.gson.JsonParseException;
 import com.google.gson.reflect.TypeToken;
 import com.hollingsworth.arsnouveau.api.spell.AbstractCaster;
+import com.hollingsworth.arsnouveau.common.spell.incantation.GrandSpells;
+import com.hollingsworth.arsnouveau.common.spell.incantation.IncantationText;
 import com.hollingsworth.arsnouveau.setup.config.ServerConfig;
 import net.neoforged.fml.loading.FMLPaths;
 
@@ -19,6 +21,7 @@ import java.util.Map;
 /**
  * Works out which phrases cast which slots. Phrases come from three places:
  * the server's list, the player's own file, and the names of the spells in the held caster.
+ * Grand spells are left out, as they need a much longer text. See {@link GrandIncantations}.
  * The first two map a phrase to a spell name, so they keep working when spells are moved between slots.
  */
 public final class IncantationBook {
@@ -74,8 +77,8 @@ public final class IncantationBook {
     public static List<Incantation> available(AbstractCaster<?> caster) {
         Map<String, Integer> slotsByName = new LinkedHashMap<>();
         for (int slot = 0; slot < caster.getMaxSlots(); slot++) {
-            String name = IncantationMatcher.normalize(caster.getSpellName(slot));
-            if (!name.isEmpty() && !caster.getSpell(slot).isEmpty()) {
+            String name = IncantationText.normalize(caster.getSpellName(slot));
+            if (!name.isEmpty() && !caster.getSpell(slot).isEmpty() && !GrandSpells.isGrand(caster.getSpell(slot).unsafeList(), caster.getBonusGlyphSlots())) {
                 slotsByName.putIfAbsent(name, slot);
             }
         }
@@ -103,8 +106,8 @@ public final class IncantationBook {
     }
 
     private static void add(Map<String, Incantation> result, Map<String, Integer> slotsByName, String phrase, String spellName) {
-        Integer slot = slotsByName.get(IncantationMatcher.normalize(spellName));
-        String key = IncantationMatcher.normalize(phrase);
+        Integer slot = slotsByName.get(IncantationText.normalize(spellName));
+        String key = IncantationText.normalize(phrase);
         if (slot != null && !key.isEmpty()) {
             result.putIfAbsent(key, new Incantation(phrase, slot));
         }
@@ -112,7 +115,7 @@ public final class IncantationBook {
 
     /** Whether the server's rules let a player use this phrase. */
     public static boolean isAllowed(String phrase) {
-        String normalized = IncantationMatcher.normalize(phrase);
+        String normalized = IncantationText.normalize(phrase);
         if (normalized.replace(" ", "").length() < ServerConfig.MIN_INCANTATION_LENGTH.get()) {
             return false;
         }
@@ -120,6 +123,6 @@ public final class IncantationBook {
     }
 
     private static boolean samePhrase(String a, String b) {
-        return IncantationMatcher.normalize(a).equals(IncantationMatcher.normalize(b));
+        return IncantationText.normalize(a).equals(IncantationText.normalize(b));
     }
 }

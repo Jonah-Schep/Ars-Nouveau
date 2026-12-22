@@ -22,7 +22,8 @@ public class StandardSpellValidator implements ISpellValidator {
     private static final ISpellValidator NON_EMPTY_SPELL = new NonEmptySpellValidator();
     private static final ISpellValidator REQUIRE_CAST_METHOD_START = new StartingCastMethodSpellValidator();
     private static final ISpellValidator GLYPH_OCCURRENCES_POLICY = new GlyphOccurrencesPolicyValidator();
-    private static final ISpellValidator EFFECT_AUGMENTATION_POLICY = new ActionAugmentationPolicyValidator();
+    private static final ISpellValidator CRAFTING_AUGMENTATION_POLICY = new ActionAugmentationPolicyValidator(true);
+    private static final ISpellValidator CASTING_AUGMENTATION_POLICY = new ActionAugmentationPolicyValidator(false);
     private static final ISpellValidator AUGMENT_COMPATIBILITY = new AugmentCompatibilityValidator();
     private static final ISpellValidator INVALID_COMBINATION_POLICY = new InvalidCombinationValidator();
 
@@ -45,7 +46,7 @@ public class StandardSpellValidator implements ISpellValidator {
         if (!enforceCastTimeValidations) {
             // Not enforcing this at cast time so we don't break existing spells with ineffective augments
             validators.add(AUGMENT_COMPATIBILITY);
-            validators.add(EFFECT_AUGMENTATION_POLICY);
+            validators.add(CRAFTING_AUGMENTATION_POLICY);
             validators.add(GLYPH_OCCURRENCES_POLICY);
             validators.add(INVALID_COMBINATION_POLICY);
         }
@@ -55,7 +56,7 @@ public class StandardSpellValidator implements ISpellValidator {
             validators.add(NON_EMPTY_SPELL);
             validators.add(REQUIRE_CAST_METHOD_START);
             if (ServerConfig.ENFORCE_AUGMENT_CAP_ON_CAST.get()) {
-                validators.add(EFFECT_AUGMENTATION_POLICY);
+                validators.add(CASTING_AUGMENTATION_POLICY);
             }
             if (ServerConfig.ENFORCE_GLYPH_LIMIT_ON_CAST.get()) {
                 validators.add(GLYPH_OCCURRENCES_POLICY);

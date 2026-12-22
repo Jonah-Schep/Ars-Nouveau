@@ -61,4 +61,12 @@ class IncantationMatcherTest {
         assertTrue(IncantationMatcher.isCorroborated(match, "expelliamos."));
         assertFalse(IncantationMatcher.isCorroborated(match, "you"));
     }
+
+    @Test
+    void longTextsMustBeMostlySpoken() {
+        String text = "Hear me, ancient powers, for I speak the words that wake the sleeping fire. By ember and by ash, I open the gate.";
+        assertTrue(IncantationMatcher.completeness("hear me ancient powers for i speak the words that wake the sleeping fire by amber and by ash i open the gate", text) > 0.9);
+        assertTrue(IncantationMatcher.completeness("hear me ancient powers for i speak", text) < 0.7);
+        assertTrue(IncantationMatcher.completeness("watch out there is a creeper behind you and it is about to blow up the whole house so please run", text) < 0.5);
+    }
 }

@@ -1,8 +1,8 @@
 package com.hollingsworth.arsnouveau.client.voice;
 
-import java.text.Normalizer;
+import com.hollingsworth.arsnouveau.common.spell.incantation.IncantationText;
+
 import java.util.Collection;
-import java.util.Locale;
 import java.util.Optional;
 
 /**
@@ -65,20 +65,14 @@ public final class IncantationMatcher {
         return similarity(soundKey(unhintedTranscript), soundKey(match.incantation().phrase())) >= CORROBORATION_THRESHOLD;
     }
 
-    /** Lowercase words separated by single spaces, without accents or punctuation. */
-    public static String normalize(String text) {
-        return Normalizer.normalize(text, Normalizer.Form.NFD)
-                .replaceAll("\\p{M}", "")
-                .toLowerCase(Locale.ROOT)
-                .replaceAll("\\[[^]]*]|\\([^)]*\\)", " ") // Whisper annotations such as [BLANK_AUDIO]
-                .replaceAll("['’]", "")
-                .replaceAll("[^\\p{L}\\p{N}]+", " ")
-                .trim();
+    /** How much of a long text was spoken, from 0 to 1. Skipped, added and misheard parts all count against it. */
+    public static double completeness(String heard, String text) {
+        return similarity(soundKey(heard), soundKey(text));
     }
 
     /** Folds common spellings of the same sound together and drops word breaks. */
     static String soundKey(String text) {
-        return normalize(text)
+        return IncantationText.normalize(text)
                 .replace(" ", "")
                 .replace("ph", "f")
                 .replace("ck", "k")

@@ -15,11 +15,14 @@ import com.hollingsworth.arsnouveau.client.ClientInfo;
 import com.hollingsworth.arsnouveau.client.gui.*;
 import com.hollingsworth.arsnouveau.client.gui.buttons.*;
 import com.hollingsworth.arsnouveau.client.gui.utils.RenderUtils;
+import com.hollingsworth.arsnouveau.client.voice.GrandIncantationScreen;
 import com.hollingsworth.arsnouveau.common.capability.IPlayerCap;
 import com.hollingsworth.arsnouveau.common.items.SpellBook;
 import com.hollingsworth.arsnouveau.common.network.Networking;
 import com.hollingsworth.arsnouveau.common.network.PacketUpdateCaster;
 import com.hollingsworth.arsnouveau.common.network.PacketUpdateParticleTimeline;
+import com.hollingsworth.arsnouveau.common.spell.incantation.GrandSpells;
+import com.hollingsworth.arsnouveau.common.spell.incantation.IncantationText;
 import com.hollingsworth.arsnouveau.common.spell.validation.CombinedSpellValidator;
 import com.hollingsworth.arsnouveau.common.spell.validation.GlyphKnownValidator;
 import com.hollingsworth.arsnouveau.common.spell.validation.GlyphMaxTierValidator;
@@ -91,6 +94,7 @@ public class GuiSpellBook extends SpellSlottedScreen {
 
     public long timeOpened;
     GlyphFormatter glyphFormatter;
+    private Button incantationButton;
 
 
     public GuiSpellBook(InteractionHand hand) {
@@ -170,6 +174,9 @@ public class GuiSpellBook extends SpellSlottedScreen {
         spellNameBox = new EnterTextField(minecraft.font, bookLeft + 16, bookBottom - 13);
 
         spellNameBox.setValue(caster.getSpellName(selectedSpellSlot));
+        incantationButton = addRenderableWidget(Button.builder(Component.empty(), b -> openIncantationEditor())
+                .bounds(bookLeft + 45, Math.max(0, bookTop - 24), 200, 18).build());
+        spellNameBox.setResponder(name -> updateIncantationButton());
         addRenderableWidget(spellNameBox);
         addRenderableWidget(searchBar);
 
@@ -317,7 +324,28 @@ public class GuiSpellBook extends SpellSlottedScreen {
     }
 
     public int getExtraGlyphSlots() {
-        return (ServerConfig.INFINITE_SPELLS.get() ? ServerConfig.INF_SPELLS_LENGHT_MODIFIER.get() : 0) + bonusSlots;
+        int normal = GrandSpells.normalGlyphLimit(bonusSlots);
+        int limit = canWriteGrandSpells() ? Math.max(normal, ServerConfig.GRAND_SPELL_MAX_GLYPHS.get()) : normal;
+        return limit - GrandSpells.BASE_GLYPH_LIMIT;
+    }
+
+    private boolean canWriteGrandSpells() {
+        return GrandSpells.isEnabled() && bookStack.getItem() instanceof SpellBook;
+    }
+
+    private void openIncantationEditor() {
+        int words = GrandSpells.requiredWords(spell, bonusSlots);
+        if (words > 0) {
+            Minecraft.getInstance().setScreen(new GrandIncantationScreen(this, getSpell().unsafeList(), spellNameBox.getValue(), words));
+        }
+    }
+
+    private void updateIncantationButton() {
+        int words = GrandSpells.requiredWords(spell, bonusSlots);
+        incantationButton.visible = words > 0;
+        // The player's own text is stored under the name of the spell
+        incantationButton.active = !IncantationText.normalize(spellNameBox.getValue()).isEmpty();
+        incantationButton.setMessage(Component.translatable(incantationButton.active ? "ars_nouveau.incantation.editor_open" : "ars_nouveau.incantation.editor_needs_name", words));
     }
 
     @Override
@@ -372,6 +400,11 @@ public class GuiSpellBook extends SpellSlottedScreen {
         GlyphButton button1 = (GlyphButton) button;
         if (!button1.validationErrors.isEmpty()) {
             return;
+        }
+        // Scroll along to the next free cell when the visible ones are full
+        int nextFree = spell.contains(null) ? spell.indexOf(null) : spell.size();
+        if (nextFree >= spellWindowOffset + 10 && nextFree < craftingCells.size()) {
+            updateWindowOffset(nextFree - 9);
         }
         for (CraftingButton b : craftingCells.subList(spellWindowOffset, Math.min(spellWindowOffset + 10, craftingCells.size()))) {
             if (b.getAbstractSpellPart() != null) {
@@ -734,6 +767,7 @@ public class GuiSpellBook extends SpellSlottedScreen {
         }
 
         this.validationErrors = errors;
+        updateIncantationButton();
 
         for (CraftingButton craftingButton : craftingCells) {
             craftingButton.setAugmenting(null);

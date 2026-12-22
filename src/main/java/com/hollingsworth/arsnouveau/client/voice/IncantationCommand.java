@@ -2,6 +2,7 @@ package com.hollingsworth.arsnouveau.client.voice;
 
 import com.hollingsworth.arsnouveau.ArsNouveau;
 import com.hollingsworth.arsnouveau.api.spell.AbstractCaster;
+import com.hollingsworth.arsnouveau.common.spell.incantation.IncantationText;
 import com.hollingsworth.arsnouveau.setup.config.ServerConfig;
 import com.mojang.brigadier.arguments.IntegerArgumentType;
 import com.mojang.brigadier.arguments.StringArgumentType;
@@ -57,18 +58,27 @@ public final class IncantationCommand {
             return fail(context, "no_caster");
         }
         List<Incantation> incantations = IncantationBook.available(caster);
-        if (incantations.isEmpty()) {
+        int found = incantations.size();
+        for (int slot = 0; slot < caster.getMaxSlots(); slot++) {
+            Incantation grand = GrandIncantations.forSlot(caster, slot);
+            if (grand != null) {
+                found++;
+                succeed(context, "entry_grand", slot + 1, caster.getSpellName(slot), IncantationText.countWords(grand.phrase()));
+            }
+        }
+        if (found == 0) {
             return fail(context, "none_available");
         }
         for (Incantation incantation : incantations) {
             succeed(context, "entry", incantation.phrase(), incantation.slot() + 1, caster.getSpellName(incantation.slot()));
         }
-        return incantations.size();
+        return found;
     }
 
     private static int reload(CommandContext<CommandSourceStack> context) {
         try {
             IncantationBook.load();
+            GrandIncantations.load();
             return succeed(context, "reloaded");
         } catch (IOException e) {
             return fail(context, "load_failed", e.getMessage());
@@ -88,8 +98,11 @@ public final class IncantationCommand {
         if (slot > caster.getMaxSlots() || caster.getSpell(slot - 1).isEmpty()) {
             return fail(context, "empty_slot", slot);
         }
+        if (GrandIncantations.forSlot(caster, slot - 1) != null) {
+            return fail(context, "bind_grand", slot);
+        }
         String spellName = caster.getSpellName(slot - 1);
-        if (IncantationMatcher.normalize(spellName).isEmpty()) {
+        if (IncantationText.normalize(spellName).isEmpty()) {
             return fail(context, "unnamed_spell", slot);
         }
         try {

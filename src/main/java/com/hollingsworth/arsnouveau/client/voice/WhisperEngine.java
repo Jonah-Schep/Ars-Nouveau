@@ -15,6 +15,8 @@ import java.util.List;
 public class WhisperEngine implements SpeechEngine {
     // Whisper is unreliable on clips shorter than about a second, so short words are padded with silence.
     private static final int MIN_SAMPLES = SAMPLE_RATE * 3 / 2;
+    // Whisper works through audio in windows of this length. Longer clips need timestamps to move between windows.
+    private static final int WINDOW_SAMPLES = SAMPLE_RATE * 30;
     // Whisper only keeps the last 224 tokens of a prompt.
     private static final int MAX_PROMPT_CHARS = 600;
 
@@ -38,8 +40,8 @@ public class WhisperEngine implements SpeechEngine {
         WhisperFullParams params = new WhisperFullParams();
         params.language = "en";
         params.nThreads = Math.clamp(Runtime.getRuntime().availableProcessors() / 2, 1, 4);
-        params.noTimestamps = true;
-        params.singleSegment = true;
+        params.noTimestamps = audio.length <= WINDOW_SAMPLES;
+        params.singleSegment = audio.length <= WINDOW_SAMPLES;
         params.printProgress = false;
         params.printTimestamps = false;
         params.suppressNonSpeechTokens = true;

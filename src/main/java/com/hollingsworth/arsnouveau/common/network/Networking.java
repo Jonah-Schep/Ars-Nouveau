@@ -49,6 +49,7 @@ public class Networking {
         reg.playToClient(PacketOneShotAnimation.TYPE, PacketOneShotAnimation.CODEC, Networking::handle);
         reg.playToClient(PacketOpenGlyphCraft.TYPE, PacketOpenGlyphCraft.CODEC, Networking::handle);
         reg.playToServer(PacketQuickCast.TYPE, PacketQuickCast.CODEC, Networking::handle);
+        reg.playToServer(PacketSpeakIncantation.TYPE, PacketSpeakIncantation.CODEC, Networking::handle);
         reg.playToServer(PacketReactiveSpell.TYPE, PacketReactiveSpell.CODEC, Networking::handle);
         reg.playToServer(PacketSetCasterSlot.TYPE, PacketSetCasterSlot.CODEC, Networking::handle);
         reg.playToClient(PacketSetCameraView.TYPE, PacketSetCameraView.CODEC, Networking::handle);
