@@ -44,7 +44,6 @@ public final class VoiceCasting {
     private static final int MAX_SECONDS = 20;
     /** A slow reader speaks about one and a half words a second. */
     private static final double GRAND_SECONDS_PER_WORD = 1;
-    private static final double GRAND_COMPLETENESS = 0.7;
     private static final int TAP_TICKS = 8;
 
     private static final ExecutorService WORKER = Executors.newSingleThreadExecutor(task -> {
@@ -184,11 +183,12 @@ public final class VoiceCasting {
             String spoken = engine.transcribe(samples, List.of());
             double completeness = IncantationMatcher.completeness(spoken, grand.phrase());
             LOGGER.debug("Heard {} of a grand incantation: \"{}\"", completeness, spoken);
-            if (completeness >= GRAND_COMPLETENESS) {
+            double required = Config.GRAND_INCANTATION_MATCH_THRESHOLD.get();
+            if (completeness >= required) {
                 return () -> castGrand(grand, spoken);
             }
             if (incantations.isEmpty() || samples.length > MAX_SECONDS * SpeechEngine.SAMPLE_RATE) {
-                return () -> show("grand_incomplete", Math.round(completeness * 100), Math.round(GRAND_COMPLETENESS * 100));
+                return () -> show("grand_incomplete", Math.round(completeness * 100), Math.round(required * 100));
             }
         }
         String heard = engine.transcribe(samples, incantations.stream().map(Incantation::phrase).toList());

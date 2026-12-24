@@ -29,7 +29,7 @@ Speech is recognized on the player's computer by whisper-jni with the English `g
 
 - A spell is grand if it has more than 10 glyphs (plus bonus slots) or goes over an augment's limit. It can only be cast by speaking its incantation.
 - Required words are 12 + 3 for each glyph or augment over the limit, up to 100 glyphs. All of these are server settings.
-- The client needs about 70% of the text to be heard. The server checks the length and repetitiveness of the transcript itself; do not move that check to the client.
+- The client needs 70% of the text to be heard by default (`grandMatchThreshold` in the client config). The server checks the length and repetitiveness of the transcript itself; do not move that check to the client.
 - `GrandSpells.chant` lifts the normal limits, only for the cast that runs inside it. Normal spells must keep upstream's limits and behavior.
 - Very large explosions are spread over several ticks by `GrandExplosionEvent` so that the server does not freeze.
 

@@ -79,6 +79,7 @@ public class Config {
     public static ModConfigSpec.BooleanValue GUI_TRANSPARENCY;
     public static ModConfigSpec.BooleanValue GLYPH_TOOLTIPS;
     public static ModConfigSpec.DoubleValue INCANTATION_MATCH_THRESHOLD;
+    public static ModConfigSpec.DoubleValue GRAND_INCANTATION_MATCH_THRESHOLD;
     public static ModConfigSpec.EnumValue<RhymeStyle> INCANTATION_RHYMES;
 
     private static ModConfigSpec.ConfigValue<List<? extends String>> ENTITY_LIGHT_CONFIG;
@@ -108,6 +109,8 @@ public class Config {
         CLIENT_BUILDER.comment("Voice casting").push("incantations");
         INCANTATION_MATCH_THRESHOLD = CLIENT_BUILDER.comment("How closely your speech must match an incantation, from 0 to 1. Lower this if spells are often not recognized, raise it if the wrong spell is cast.")
                 .defineInRange("matchThreshold", 0.7, 0.4, 1.0);
+        GRAND_INCANTATION_MATCH_THRESHOLD = CLIENT_BUILDER.comment("How much of a grand spell's incantation must be heard correctly, from 0 to 1. Lower this if long incantations often fail, raise it for a stricter challenge.", "The server also needs a minimum number of words, whatever this is set to.")
+                .defineInRange("grandMatchThreshold", 0.7, 0.4, 1.0);
         INCANTATION_RHYMES = CLIENT_BUILDER.comment("How often the incantations written for your grand spells rhyme. Can also be changed where you edit an incantation.")
                 .defineEnum("rhymes", RhymeStyle.SOMETIMES);
         CLIENT_BUILDER.pop();
