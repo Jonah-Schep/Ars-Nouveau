@@ -2,8 +2,21 @@
 
 A fork of Ars Nouveau (Minecraft 1.21.1, NeoForge, Java 21) that adds voice-cast spells. Most of the code is upstream's; the fork's own code is listed below.
 
+**This project will become an add-on for Ars Nouveau**: a separate mod that players install next to the normal Ars Nouveau jar. For now it is still a fork, and the move has not started here. See "Becoming an add-on" below.
+
 - `origin` is Jonah-Schep/Ars-Nouveau, where pull requests go, into `main`. `upstream` is baileyholl/Ars-Nouveau; never push or open pull requests there.
-- `license.txt` reserves all rights, so do not publish or share the jar without the author's permission.
+- The author allows forking and changing the source on GitHub, where this repository is public. Do not put the fork's jar on CurseForge, Modrinth or similar sites.
+
+## Becoming an add-on
+
+`docs/addon-migration.md` is the plan: what moves, what replaces each edit to Ars Nouveau, and in which order. It is based on the [example add-on](https://github.com/baileyholl/Ars-Nouveau-Example-Addon). Do not start the move unless asked.
+
+Until then, write new code so that it is easy to move:
+
+- Put it in the fork's own packages and files, not in upstream's classes.
+- Prefer Ars Nouveau's API and events (such as `SpellCastEvent`, `SpellCostCalcEvent` and `EffectResolveEvent`) and NeoForge's events over editing upstream code.
+- If upstream code must be edited, keep the edit small and add it to the table in the plan, with what would replace it in an add-on. A mixin is the last resort.
+- Keep the names of players' files and the ids of glyphs, as the add-on has to read existing ones.
 
 ## Commands
 
