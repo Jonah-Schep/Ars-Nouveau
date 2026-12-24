@@ -80,6 +80,7 @@ public class Config {
     public static ModConfigSpec.BooleanValue GLYPH_TOOLTIPS;
     public static ModConfigSpec.DoubleValue INCANTATION_MATCH_THRESHOLD;
     public static ModConfigSpec.DoubleValue GRAND_INCANTATION_MATCH_THRESHOLD;
+    public static ModConfigSpec.IntValue INCANTATION_PAUSE;
     public static ModConfigSpec.EnumValue<RhymeStyle> INCANTATION_RHYMES;
 
     private static ModConfigSpec.ConfigValue<List<? extends String>> ENTITY_LIGHT_CONFIG;
@@ -111,6 +112,8 @@ public class Config {
                 .defineInRange("matchThreshold", 0.7, 0.4, 1.0);
         GRAND_INCANTATION_MATCH_THRESHOLD = CLIENT_BUILDER.comment("How much of a grand spell's incantation must be heard correctly, from 0 to 1. Lower this if long incantations often fail, raise it for a stricter challenge.", "The server also needs a minimum number of words, whatever this is set to.")
                 .defineInRange("grandMatchThreshold", 0.7, 0.4, 1.0);
+        INCANTATION_PAUSE = CLIENT_BUILDER.comment("How long you must stop talking, in milliseconds, before a normal spell is cast while you still hold the key. Raise this if spells are cast before you finish speaking.", "Set to 0 to only cast when you let go of the key. Grand spells always wait for the key.")
+                .defineInRange("pauseBeforeCast", 300, 0, 2000);
         INCANTATION_RHYMES = CLIENT_BUILDER.comment("How often the incantations written for your grand spells rhyme. Can also be changed where you edit an incantation.")
                 .defineEnum("rhymes", RhymeStyle.SOMETIMES);
         CLIENT_BUILDER.pop();

@@ -65,6 +65,12 @@ public final class IncantationMatcher {
         return similarity(soundKey(unhintedTranscript), soundKey(match.incantation().phrase())) >= CORROBORATION_THRESHOLD;
     }
 
+    /** Whether the speaker may be partway through a longer phrase for another spell, as with Fire and Fireball. */
+    public static boolean mayContinue(Incantation spoken, Collection<Incantation> incantations) {
+        String key = soundKey(spoken.phrase());
+        return incantations.stream().anyMatch(other -> other.slot() != spoken.slot() && soundKey(other.phrase()).startsWith(key));
+    }
+
     /** How much of a long text was spoken, from 0 to 1. Skipped, added and misheard parts all count against it. */
     public static double completeness(String heard, String text) {
         return similarity(soundKey(heard), soundKey(text));

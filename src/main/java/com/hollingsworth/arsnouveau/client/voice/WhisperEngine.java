@@ -3,6 +3,8 @@ package com.hollingsworth.arsnouveau.client.voice;
 import io.github.givimad.whisperjni.WhisperContext;
 import io.github.givimad.whisperjni.WhisperFullParams;
 import io.github.givimad.whisperjni.WhisperJNI;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 
 import java.io.IOException;
 import java.nio.file.Path;
@@ -13,6 +15,7 @@ import java.util.List;
  * Runs a Whisper model locally through whisper.cpp. No audio leaves the machine.
  */
 public class WhisperEngine implements SpeechEngine {
+    private static final Logger LOGGER = LogManager.getLogger();
     // Whisper is unreliable on clips shorter than about a second, so short words are padded with silence.
     private static final int MIN_SAMPLES = SAMPLE_RATE * 3 / 2;
     // Whisper works through audio in windows of this length. Longer clips need timestamps to move between windows.
@@ -47,6 +50,7 @@ public class WhisperEngine implements SpeechEngine {
         params.suppressNonSpeechTokens = true;
         params.initialPrompt = buildPrompt(expectedPhrases);
 
+        long start = System.nanoTime();
         int result = whisper.full(context, params, audio, audio.length);
         if (result != 0) {
             throw new IOException("Whisper failed with code " + result);
@@ -55,6 +59,7 @@ public class WhisperEngine implements SpeechEngine {
         for (int i = 0; i < whisper.fullNSegments(context); i++) {
             text.append(whisper.fullGetSegmentText(context, i));
         }
+        LOGGER.debug("Heard \"{}\" in {} ms", text, (System.nanoTime() - start) / 1_000_000);
         return text.toString().trim();
     }
 

@@ -26,35 +26,32 @@ import org.jetbrains.annotations.Nullable;
 
 import javax.sound.sampled.LineUnavailableException;
 import java.io.IOException;
+import java.io.UncheckedIOException;
 import java.util.List;
-import java.util.Optional;
+import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 
 /**
- * Push-to-talk casting: records while the incantation key is held, then casts the slot whose phrase was spoken.
+ * Push-to-talk casting: records while the incantation key is held, and casts the slot whose phrase was spoken as soon
+ * as the player pauses or lets go. A pause without a match changes nothing, so they can go on speaking.
  * If the selected spell is a grand spell, tapping the key also works: tap to begin and tap again to finish.
  * Casting goes through {@link PacketQuickCast}, so the server applies all of its usual checks.
  */
 @EventBusSubscriber(modid = ArsNouveau.MODID, value = Dist.CLIENT)
 public final class VoiceCasting {
     private static final Logger LOGGER = LogManager.getLogger();
-    // Below this a clip is treated as silence. A microphone blocked by the OS records exact zeroes.
-    private static final double SILENCE_LOUDNESS = 0.004;
     private static final int MAX_SECONDS = 20;
     /** A slow reader speaks about one and a half words a second. */
     private static final double GRAND_SECONDS_PER_WORD = 1;
     private static final int TAP_TICKS = 8;
 
-    private static final ExecutorService WORKER = Executors.newSingleThreadExecutor(task -> {
-        Thread thread = new Thread(task, "Ars Nouveau Voice");
-        thread.setDaemon(true);
-        return thread;
-    });
+    private static final ExecutorService WORKER = newWorker("Ars Nouveau Voice");
+    private static final ExecutorService LOADER = newWorker("Ars Nouveau Voice Loader");
     private static final MicrophoneRecorder MICROPHONE = new MicrophoneRecorder();
 
-    /** Only used on the worker thread. */
-    private static @Nullable SpeechEngine engine;
+    /** Loads apart from {@link #WORKER}, so that a player can already speak while the model is loading. */
+    private static @Nullable CompletableFuture<SpeechEngine> engine;
     /** Only used on the client thread. True from key press until the clip has been handled. */
     private static boolean busy;
     /** Only used on the client thread. Stops a held key from starting a second recording. */
@@ -66,6 +63,14 @@ public final class VoiceCasting {
     private static int ticksHeld;
 
     private VoiceCasting() {
+    }
+
+    private static ExecutorService newWorker(String name) {
+        return Executors.newSingleThreadExecutor(task -> {
+            Thread thread = new Thread(task, name);
+            thread.setDaemon(true);
+            return thread;
+        });
     }
 
     @SubscribeEvent
@@ -89,8 +94,30 @@ public final class VoiceCasting {
         keyWasDown = keyDown;
     }
 
+    /** Starts loading the speech model if that has not been done yet or failed before. */
+    private static synchronized CompletableFuture<SpeechEngine> loadEngine() {
+        if (engine == null || engine.isCompletedExceptionally()) {
+            engine = CompletableFuture.supplyAsync(() -> {
+                try {
+                    long start = System.nanoTime();
+                    SpeechEngine loaded = new WhisperEngine(WhisperModel.path());
+                    // The first transcription is slower than the rest
+                    loaded.transcribe(new float[SpeechEngine.SAMPLE_RATE], List.of());
+                    LOGGER.debug("Loaded the speech model in {} ms", (System.nanoTime() - start) / 1_000_000);
+                    return loaded;
+                } catch (IOException e) {
+                    throw new UncheckedIOException(e);
+                }
+            }, LOADER);
+        }
+        return engine;
+    }
+
     @SubscribeEvent
     public static void onLogin(ClientPlayerNetworkEvent.LoggingIn event) {
+        if (WhisperModel.isInstalled()) {
+            loadEngine();
+        }
         try {
             IncantationBook.load();
             GrandIncantations.load();
@@ -165,22 +192,22 @@ public final class VoiceCasting {
     /** Runs on the worker thread. Returns what to do on the client thread. */
     private static Runnable listen(List<Incantation> incantations, @Nullable Incantation grand, double threshold) throws LineUnavailableException, IOException {
         int maxSeconds = grand == null ? MAX_SECONDS : MAX_SECONDS + (int) (IncantationText.countWords(grand.phrase()) * GRAND_SECONDS_PER_WORD);
-        float[] samples = MICROPHONE.record(maxSeconds);
+        // A grand incantation has many pauses, so it only ends with the key
+        int pauseMs = grand == null ? Config.INCANTATION_PAUSE.get() : 0;
+        SpellListener spells = new SpellListener(() -> loadEngine().join(), incantations, threshold);
+        float[] samples = MICROPHONE.record(maxSeconds, pauseMs, spells);
         // The recording may have ended by reaching its time limit
         Minecraft.getInstance().execute(() -> {
             if (grandBeingSpoken == grand) {
                 stopListening();
             }
         });
-        if (MicrophoneRecorder.peakLoudness(samples) < SILENCE_LOUDNESS) {
+        if (MicrophoneRecorder.isSilent(samples)) {
             return () -> show("silence");
-        }
-        if (engine == null) {
-            engine = new WhisperEngine(WhisperModel.path());
         }
         if (grand != null) {
             // Not hinted, so that only words that were really spoken count
-            String spoken = engine.transcribe(samples, List.of());
+            String spoken = loadEngine().join().transcribe(samples, List.of());
             double completeness = IncantationMatcher.completeness(spoken, grand.phrase());
             LOGGER.debug("Heard {} of a grand incantation: \"{}\"", completeness, spoken);
             double required = Config.GRAND_INCANTATION_MATCH_THRESHOLD.get();
@@ -191,17 +218,11 @@ public final class VoiceCasting {
                 return () -> show("grand_incomplete", Math.round(completeness * 100), Math.round(required * 100));
             }
         }
-        String heard = engine.transcribe(samples, incantations.stream().map(Incantation::phrase).toList());
-        Optional<IncantationMatcher.Match> match = IncantationMatcher.findBest(heard, incantations, threshold);
-        if (match.isPresent() && !IncantationMatcher.isCorroborated(match.get(), engine.transcribe(samples, List.of()))) {
-            match = Optional.empty();
+        SpellListener.Heard heard = spells.finish(samples);
+        if (heard.incantation() == null) {
+            return () -> show("not_recognized", heard.text());
         }
-        LOGGER.debug("Heard \"{}\", matched {}", heard, match);
-        if (match.isEmpty()) {
-            return () -> show("not_recognized", heard);
-        }
-        Incantation incantation = match.get().incantation();
-        return () -> cast(incantation);
+        return () -> cast(heard.incantation());
     }
 
     private static void cast(Incantation incantation) {
@@ -247,6 +268,7 @@ public final class VoiceCasting {
             Component result;
             try {
                 WhisperModel.download();
+                loadEngine();
                 result = Component.translatable("ars_nouveau.incantation.download_done", ModKeyBindings.INCANTATION.getTranslatedKeyMessage());
             } catch (InterruptedException e) {
                 Thread.currentThread().interrupt();

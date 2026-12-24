@@ -23,7 +23,9 @@ Paths are under `src/main/java/com/hollingsworth/arsnouveau/`.
 - `common/network/PacketSpeakIncantation.java`: the server's side of casting a grand spell.
 - Settings are in `setup/config/ServerConfig.java` (rules) and `setup/config/Config.java` (client preferences), both under `incantations`.
 
-Speech is recognized on the player's computer by whisper-jni with the English `ggml-tiny.en` model, which players download with `/incantation download`. Incantations therefore have to be English words it can recognize.
+Speech is recognized on the player's computer by whisper-jni with the English `ggml-tiny.en` model, which players download with `/incantation download`. Incantations therefore have to be English words it can recognize. The model loads when the player joins a world.
+
+A normal spell is cast once the player pauses (`pauseBeforeCast` in the client config) or lets go of the key. A pause without a match does not end the recording. If a grand spell is selected, only the key ends it.
 
 ### Grand spells
 

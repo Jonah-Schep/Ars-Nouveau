@@ -69,4 +69,14 @@ class IncantationMatcherTest {
         assertTrue(IncantationMatcher.completeness("hear me ancient powers for i speak", text) < 0.7);
         assertTrue(IncantationMatcher.completeness("watch out there is a creeper behind you and it is about to blow up the whole house so please run", text) < 0.5);
     }
+
+    @Test
+    void knowsWhenALongerPhraseMayFollow() {
+        Incantation fire = new Incantation("Fire", 0);
+        Incantation fireball = new Incantation("Fireball", 1);
+        List<Incantation> all = List.of(fire, fireball, new Incantation("Heal", 2), new Incantation("Heal me", 2));
+        assertTrue(IncantationMatcher.mayContinue(fire, all));
+        assertFalse(IncantationMatcher.mayContinue(fireball, all));
+        assertFalse(IncantationMatcher.mayContinue(all.get(2), all), "The longer phrase casts the same spell");
+    }
 }
