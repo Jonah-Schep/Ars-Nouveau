@@ -1,6 +1,7 @@
 package com.hollingsworth.arsnouveau.client.voice;
 
 import com.hollingsworth.arsnouveau.api.spell.AbstractSpellPart;
+import com.hollingsworth.arsnouveau.common.spell.incantation.GrandExhaustion;
 import com.hollingsworth.arsnouveau.common.spell.incantation.IncantationText;
 import com.hollingsworth.arsnouveau.common.spell.incantation.RhymeStyle;
 import com.hollingsworth.arsnouveau.setup.config.Config;
@@ -32,6 +33,7 @@ public class GrandIncantationScreen extends Screen {
     private final List<AbstractSpellPart> recipe;
     private final String spellName;
     private final int requiredWords;
+    private final int exhaustionSeconds;
 
     private String text;
     /** Which of the many possible generated texts to show. */
@@ -40,12 +42,13 @@ public class GrandIncantationScreen extends Screen {
     private MultiLineEditBox editor;
     private Button saveButton;
 
-    public GrandIncantationScreen(Screen parent, List<AbstractSpellPart> recipe, String spellName, int requiredWords) {
+    public GrandIncantationScreen(Screen parent, List<AbstractSpellPart> recipe, String spellName, int requiredWords, int exhaustionSeconds) {
         super(Component.translatable("ars_nouveau.incantation.editor_title", spellName));
         this.parent = parent;
         this.recipe = List.copyOf(recipe);
         this.spellName = spellName;
         this.requiredWords = requiredWords;
+        this.exhaustionSeconds = exhaustionSeconds;
         this.text = GrandIncantations.text(this.recipe, spellName, requiredWords);
     }
 
@@ -107,6 +110,10 @@ public class GrandIncantationScreen extends Screen {
         String key = !allowed ? "editor_locked" : repetitive ? "editor_repetitive" : "editor_words";
         status = Component.translatable("ars_nouveau.incantation." + key, words, requiredWords)
                 .withStyle(valid ? ChatFormatting.GREEN : ChatFormatting.RED);
+        if (exhaustionSeconds > 0) {
+            status = status.copy().append(Component.translatable("ars_nouveau.incantation.editor_exhaustion", GrandExhaustion.formatSeconds(exhaustionSeconds))
+                    .withStyle(ChatFormatting.GRAY));
+        }
     }
 
     private void save(String value) {

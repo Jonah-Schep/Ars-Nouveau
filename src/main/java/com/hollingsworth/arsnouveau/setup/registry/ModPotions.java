@@ -4,6 +4,7 @@ import com.hollingsworth.arsnouveau.ArsNouveau;
 import com.hollingsworth.arsnouveau.api.perk.PerkAttributes;
 import com.hollingsworth.arsnouveau.client.particle.ParticleColor;
 import com.hollingsworth.arsnouveau.common.potions.*;
+import com.hollingsworth.arsnouveau.common.spell.incantation.GrandExhaustionEffect;
 import com.hollingsworth.arsnouveau.setup.config.StartupConfig;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.effect.MobEffect;
@@ -49,6 +50,7 @@ public class ModPotions {
     public static final DeferredHolder<MobEffect, BounceEffect> BOUNCE_EFFECT = EFFECTS.register(BOUNCE, BounceEffect::new);
     public static final DeferredHolder<MobEffect, MagicFindEffect> MAGIC_FIND_EFFECT = EFFECTS.register(MAGIC_FIND, MagicFindEffect::new);
     public static final DeferredHolder<MobEffect, SoakedEffect> SOAKED_EFFECT = EFFECTS.register(SOAKED, SoakedEffect::new);
+    public static final DeferredHolder<MobEffect, GrandExhaustionEffect> GRAND_EXHAUSTION_EFFECT = EFFECTS.register(GRAND_EXHAUSTION, GrandExhaustionEffect::new);
 
 
     public static final DeferredHolder<MobEffect, PublicEffect> RECOVERY_EFFECT = EFFECTS.register(RECOVERY, () -> new PublicEffect(MobEffectCategory.BENEFICIAL, new ParticleColor(0, 200, 40).getColor()));

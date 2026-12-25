@@ -8,6 +8,7 @@ import com.hollingsworth.arsnouveau.client.registry.ModKeyBindings;
 import com.hollingsworth.arsnouveau.common.network.Networking;
 import com.hollingsworth.arsnouveau.common.network.PacketQuickCast;
 import com.hollingsworth.arsnouveau.common.network.PacketSpeakIncantation;
+import com.hollingsworth.arsnouveau.common.spell.incantation.GrandExhaustion;
 import com.hollingsworth.arsnouveau.common.spell.incantation.IncantationText;
 import com.hollingsworth.arsnouveau.setup.config.Config;
 import com.hollingsworth.arsnouveau.setup.config.ServerConfig;
@@ -159,20 +160,31 @@ public final class VoiceCasting {
         }
         List<Incantation> incantations = IncantationBook.available(caster);
         Incantation grand = GrandIncantations.forSlot(caster, caster.getCurrentSlot());
+        // Said before they start, as a grand incantation takes long to speak. Normal spells still work.
+        boolean tooExhausted = grand != null && GrandExhaustion.isExhausted(player) && !player.isCreative();
+        if (tooExhausted) {
+            grand = null;
+            player.displayClientMessage(GrandExhaustion.waitMessage(player), true);
+        }
         if (incantations.isEmpty() && grand == null) {
-            show("none_available");
+            if (!tooExhausted) {
+                show("none_available");
+            }
             return;
         }
 
         busy = true;
         grandBeingSpoken = grand;
         MICROPHONE.prepare();
-        show("listening");
+        if (!tooExhausted) {
+            show("listening");
+        }
+        Incantation grandToSpeak = grand;
         double threshold = Config.INCANTATION_MATCH_THRESHOLD.get();
         WORKER.execute(() -> {
             Runnable outcome;
             try {
-                outcome = listen(incantations, grand, threshold);
+                outcome = listen(incantations, grandToSpeak, threshold);
             } catch (LineUnavailableException | IllegalArgumentException e) {
                 LOGGER.error("Could not open the microphone", e);
                 outcome = () -> show("no_microphone");

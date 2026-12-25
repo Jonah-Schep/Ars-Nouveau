@@ -4,6 +4,7 @@ import com.hollingsworth.arsnouveau.ArsNouveau;
 import com.hollingsworth.arsnouveau.api.registry.SpellCasterRegistry;
 import com.hollingsworth.arsnouveau.api.spell.AbstractCaster;
 import com.hollingsworth.arsnouveau.api.util.StackUtil;
+import com.hollingsworth.arsnouveau.common.spell.incantation.GrandExhaustion;
 import com.hollingsworth.arsnouveau.common.spell.incantation.GrandSpells;
 import com.hollingsworth.arsnouveau.common.spell.incantation.IncantationText;
 import com.hollingsworth.arsnouveau.common.util.PortUtil;
@@ -50,6 +51,10 @@ public class PacketSpeakIncantation extends PacketQuickCast {
         int requiredWords = GrandSpells.requiredWords(caster.getSpell(slot).unsafeList(), caster.getBonusGlyphSlots());
         if (!IncantationText.isLongEnough(transcript, requiredWords)) {
             PortUtil.sendMessageNoSpam(player, Component.translatable("ars_nouveau.incantation.too_short", requiredWords));
+            return;
+        }
+        if (GrandExhaustion.isExhausted(player) && !player.isCreative()) {
+            PortUtil.sendMessageNoSpam(player, GrandExhaustion.waitMessage(player));
             return;
         }
         GrandSpells.chant(() -> super.onServerReceived(minecraftServer, player));

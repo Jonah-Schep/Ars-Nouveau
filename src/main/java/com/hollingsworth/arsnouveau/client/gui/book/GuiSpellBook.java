@@ -341,7 +341,8 @@ public class GuiSpellBook extends SpellSlottedScreen {
     private void openIncantationEditor() {
         int words = GrandSpells.requiredWords(spell, bonusSlots);
         if (words > 0) {
-            Minecraft.getInstance().setScreen(new GrandIncantationScreen(this, getSpell().unsafeList(), spellNameBox.getValue(), words));
+            Minecraft.getInstance().setScreen(new GrandIncantationScreen(this, getSpell().unsafeList(), spellNameBox.getValue(), words,
+                    GrandSpells.exhaustionSeconds(GrandSpells.excess(spell, bonusSlots))));
         }
     }
 

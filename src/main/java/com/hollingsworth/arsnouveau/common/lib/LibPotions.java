@@ -23,6 +23,7 @@ public class LibPotions {
     public static final String FREEZING = "freezing";
     public static final String DEFENCE = "shielding";
     public static final String SOAKED = "soaked";
+    public static final String GRAND_EXHAUSTION = "grand_exhaustion";
 
     public static String potion(String base) {
         return base + "_potion";

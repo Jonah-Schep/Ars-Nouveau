@@ -34,6 +34,7 @@ public class ServerConfig {
     public static ModConfigSpec.IntValue GRAND_SPELL_MAX_GLYPHS;
     public static ModConfigSpec.IntValue GRAND_SPELL_BASE_WORDS;
     public static ModConfigSpec.IntValue GRAND_SPELL_WORDS_PER_GLYPH;
+    public static ModConfigSpec.IntValue GRAND_SPELL_EXHAUSTION;
     public static ModConfigSpec.IntValue GRAND_EXPLOSION_MAX_RADIUS;
     public static ModConfigSpec.ConfigValue<List<? extends String>> SERVER_INCANTATIONS;
     public static ModConfigSpec.ConfigValue<List<? extends String>> BLOCKED_INCANTATIONS;
@@ -89,6 +90,8 @@ public class ServerConfig {
         GRAND_SPELL_MAX_GLYPHS = SERVER_BUILDER.comment("Most glyphs a grand spell may have.").defineInRange("grandSpellMaxGlyphs", 100, 10, 200);
         GRAND_SPELL_BASE_WORDS = SERVER_BUILDER.comment("Fewest words in the incantation of any grand spell.").defineInRange("grandSpellBaseWords", 12, 1, 200);
         GRAND_SPELL_WORDS_PER_GLYPH = SERVER_BUILDER.comment("Extra words for each glyph or augment past the normal limits.").defineInRange("grandSpellWordsPerGlyph", 3, 0, 20);
+        GRAND_SPELL_EXHAUSTION = SERVER_BUILDER.comment("Seconds of Spell Exhaustion after casting a grand spell, for each glyph or augment past the normal limits.", "While exhausted, players regain no mana, are slower and weaker, and cannot cast another grand spell. Set to 0 to turn this off.")
+                .defineInRange("grandSpellExhaustionPerGlyph", 3, 0, 60);
         GRAND_EXPLOSION_MAX_RADIUS = SERVER_BUILDER.comment("Largest crater a grand explosion may leave, as a radius in blocks.").defineInRange("grandExplosionMaxRadius", 64, 8, 128);
         SERVER_BUILDER.pop();
 

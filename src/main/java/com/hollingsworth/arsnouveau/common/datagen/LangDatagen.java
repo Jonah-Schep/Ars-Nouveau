@@ -1198,6 +1198,10 @@ public class LangDatagen extends LanguageProvider {
         add("ars_nouveau.incantation.unnamed_spell", "Name the spell in slot %s first");
         add("ars_nouveau.incantation.must_speak", "This spell is too great to cast in silence. Select it, press %s and speak its incantation.");
         add("ars_nouveau.incantation.too_short", "That incantation was too short. This spell needs %s words.");
+        add("effect.ars_nouveau.grand_exhaustion", "Spell Exhaustion");
+        add("effect.ars_nouveau.grand_exhaustion.desc", "Stops mana from regenerating, slows and weakens you, and prevents casting grand spells.");
+        add("ars_nouveau.incantation.exhausted", "You are too exhausted for a grand spell (%s left)");
+        add("ars_nouveau.incantation.editor_exhaustion", " - exhausts you for %s");
         add("ars_nouveau.incantation.speak_this", "Speak these words, then let go of %1$s (or tap %1$s to begin and end)");
         add("ars_nouveau.incantation.grand_incomplete", "You spoke %s%% of the incantation. At least %s%% is needed.");
         add("ars_nouveau.incantation.entry_grand", "Slot %s (%s) is a grand spell with an incantation of %s words");

@@ -30,6 +30,7 @@ This comes from comparing the fork's 14 commits (up to `dcf23af3f`) with upstrea
 | `common/spell/incantation/` | Package and config references. Keep it free of Minecraft dependencies except in `GrandSpells` |
 | `PacketSpeakIncantation` | Its ID, and registration through the add-on's own payload handler. It can still extend `PacketQuickCast` |
 | `EffectFierySwamp`, `FierySwampEvent` | The glyph's ID, and registration with `GlyphRegistry.registerSpell` |
+| `GrandExhaustion`, `GrandExhaustionEffect` | Package, mod ID and the effect's ID. They already work through `SpellCostCalcEvent.Post` and `ManaRegenCalcEvent` |
 | `GrandExplosionEvent` | Package. It uses Ars Nouveau's `ITimedEvent` and `EventQueue` |
 | `SpellGlyphsScreen` | Package, and access to spell book members (see section 4) |
 | `verses.json` | Moves to `assets/<mod id>/incantations/`, and `VerseLibrary` must load it from there |
@@ -43,7 +44,8 @@ The fork added lines to Ars Nouveau's own classes for these.
 - [ ] **Overlay:** `IncantationOverlay`, from `ClientHandler`.
 - [ ] **Packet:** `PacketSpeakIncantation`, from `Networking`.
 - [ ] **Client config:** the four `incantations` settings, from `Config`.
-- [ ] **Server config:** the ten `incantations` settings, from `ServerConfig`.
+- [ ] **Server config:** the eleven `incantations` settings, from `ServerConfig`.
+- [ ] **Effect:** `GRAND_EXHAUSTION_EFFECT`, from `ModPotions`, with its name in `LibPotions` and its icon.
 - [ ] **Text:** the incantation, spell glyph, key binding and Fiery Swamp strings, from `LangDatagen` and `en_us.json`.
 - [ ] **Fiery Swamp:** recipe, item model, texture, EMI default recipe entry and documentation page. The example shows the recipe and documentation parts.
 

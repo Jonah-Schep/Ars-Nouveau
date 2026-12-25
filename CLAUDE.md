@@ -22,6 +22,7 @@ Until then, write new code so that it is easy to move:
 
 - `./gradlew assemble test` builds `build/libs/ars_nouveau-1.21.1-<version>.jar` and runs the unit tests. Takes about 1.5 minutes.
 - `./gradlew test --tests '*Incantation*'` runs only the incantation tests.
+- `./gradlew runGameTestServer` runs the game tests, which include casting grand spells on a server. Takes about a minute.
 - `./gradlew runClient` starts a development game.
 - `./gradlew runData` regenerates `src/generated`. It rewrites many files, so check the diff.
 
@@ -45,6 +46,7 @@ A normal spell is cast once the player pauses (`pauseBeforeCast` in the client c
 - A spell is grand if it has more than 10 glyphs (plus bonus slots) or goes over an augment's limit. It can only be cast by speaking its incantation.
 - Required words are 12 + 3 for each glyph or augment over the limit, up to 100 glyphs. All of these are server settings.
 - The client needs 70% of the text to be heard by default (`grandMatchThreshold` in the client config). The server checks the length and repetitiveness of the transcript itself; do not move that check to the client.
+- A cast takes at most a full mana bar, and then leaves the caster with Spell Exhaustion (`GrandExhaustion`): 3 seconds for each glyph or augment over the limit, so 4.5 minutes for 100 glyphs. It stops mana regeneration, slows and weakens, and blocks further grand spells. Milk and Dispel do not cure it. Creative players are exempt.
 - `GrandSpells.chant` lifts the normal limits, only for the cast that runs inside it. Normal spells must keep upstream's limits and behavior.
 - Very large explosions are spread over several ticks by `GrandExplosionEvent` so that the server does not freeze.
 

@@ -72,6 +72,11 @@ public final class GrandSpells {
         return excess == 0 ? 0 : ServerConfig.GRAND_SPELL_BASE_WORDS.get() + excess * ServerConfig.GRAND_SPELL_WORDS_PER_GLYPH.get();
     }
 
+    /** How long casting a grand spell exhausts its caster, for the result of {@link #excess}. */
+    public static int exhaustionSeconds(int excess) {
+        return excess * ServerConfig.GRAND_SPELL_EXHAUSTION.get();
+    }
+
     public static boolean isChanting() {
         return CHANTING.get();
     }
