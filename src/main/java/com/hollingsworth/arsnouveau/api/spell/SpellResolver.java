@@ -6,6 +6,7 @@ import com.hollingsworth.arsnouveau.api.event.SpellCastEvent;
 import com.hollingsworth.arsnouveau.api.event.SpellCostCalcEvent;
 import com.hollingsworth.arsnouveau.api.event.SpellResolveEvent;
 import com.hollingsworth.arsnouveau.api.registry.SpellCasterRegistry;
+import com.hollingsworth.arsnouveau.api.spell.wrapped_caster.PlayerCaster;
 import com.hollingsworth.arsnouveau.api.spell.wrapped_caster.TileCaster;
 import com.hollingsworth.arsnouveau.api.util.CuriosUtil;
 import com.hollingsworth.arsnouveau.api.util.ManaUtil;
@@ -40,6 +41,7 @@ import net.minecraft.world.phys.HitResult;
 import net.neoforged.neoforge.common.NeoForge;
 
 import javax.annotation.Nullable;
+import java.util.ArrayList;
 import java.util.List;
 
 import static com.hollingsworth.arsnouveau.api.util.ManaUtil.getPlayerDiscounts;
@@ -95,7 +97,13 @@ public class SpellResolver implements Cloneable {
             return false;
         }
         // Validate the spell
-        List<SpellValidationError> validationErrors = spellValidator.validate(spell.unsafeList());
+        List<SpellValidationError> validationErrors = new ArrayList<>();
+        Runnable validation = () -> validationErrors.addAll(spellValidator.validate(spell.unsafeList()));
+        if (isUnspokenGrandCast()) {
+            GrandSpells.chant(validation);
+        } else {
+            validation.run();
+        }
 
         if (validationErrors.isEmpty()) {
             // Validation successful. We can check the player's mana now.
@@ -111,22 +119,35 @@ public class SpellResolver implements Cloneable {
     }
 
     /**
-     * Grand spells can only be cast by speaking them. Tomes are exempt, as their spells are chosen by pack makers.
+     * Grand spells can only be cast by speaking them, unless the server turned that off. Tomes are exempt, as their spells are chosen by pack makers.
      */
     private boolean mustBeSpoken() {
         ItemStack tool = spellContext.getCasterTool();
         if (GrandSpells.isChanting() || tool.getItem() instanceof CasterTome) {
             return false;
         }
-        AbstractCaster<?> caster = SpellCasterRegistry.from(tool);
+        return isGrand() && !isUnspokenGrandCast();
+    }
+
+    /**
+     * True if a player is casting a grand spell without speaking, on a server that allows it. Runes, turrets and
+     * other automatic casters still cannot use grand spells.
+     */
+    private boolean isUnspokenGrandCast() {
+        return !GrandSpells.isVoiceRequired() && !GrandSpells.isChanting() && spellContext.getCaster() instanceof PlayerCaster
+                && !(spellContext.getCasterTool().getItem() instanceof CasterTome) && isGrand();
+    }
+
+    private boolean isGrand() {
+        AbstractCaster<?> caster = SpellCasterRegistry.from(spellContext.getCasterTool());
         return GrandSpells.isGrand(spell.unsafeList(), caster == null ? 0 : caster.getBonusGlyphSlots());
     }
 
     /**
-     * Grand spells would cost far more mana than anyone can hold, so speaking one takes at most a full bar.
+     * Grand spells would cost far more mana than anyone can hold, so casting one takes at most a full bar.
      */
     private int limitGrandCost(int cost) {
-        if (GrandSpells.isChanting() && spellContext.getUnwrappedCaster() instanceof Player player) {
+        if ((GrandSpells.isChanting() || isUnspokenGrandCast()) && spellContext.getUnwrappedCaster() instanceof Player player) {
             return Math.min(cost, ManaUtil.getMaxMana(player));
         }
         return cost;

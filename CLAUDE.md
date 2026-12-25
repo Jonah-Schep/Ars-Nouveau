@@ -42,7 +42,7 @@ A normal spell is cast once the player pauses (`pauseBeforeCast` in the client c
 
 ### Grand spells
 
-- A spell is grand if it has more than 10 glyphs (plus bonus slots) or goes over an augment's limit. It can only be cast by speaking its incantation.
+- A spell is grand if it has more than 10 glyphs (plus bonus slots) or goes over an augment's limit. It can only be cast by speaking its incantation, unless an operator runs `/ars-grand-voice off` (`grandSpellsRequireVoice` in the server config). Players can then also cast it like any other spell; runes and turrets still cannot.
 - Required words are 12 + 3 for each glyph or augment over the limit, up to 100 glyphs. All of these are server settings.
 - The client needs 70% of the text to be heard by default (`grandMatchThreshold` in the client config). The server checks the length and repetitiveness of the transcript itself; do not move that check to the client.
 - `GrandSpells.chant` lifts the normal limits, only for the cast that runs inside it. Normal spells must keep upstream's limits and behavior.

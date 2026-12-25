@@ -15,7 +15,7 @@ public class ActionAugmentationPolicyValidator extends SpellPhraseValidator {
 
     /**
      * @param crafting true when a spell is being written, where going over a limit turns it into a grand spell.
-     *                 When casting, limits are only lifted for a grand spell that is being spoken.
+     *                 When casting, limits are only lifted inside {@link GrandSpells#chant}.
      */
     public ActionAugmentationPolicyValidator(boolean crafting) {
         this.crafting = crafting;

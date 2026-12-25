@@ -10,13 +10,14 @@ import java.util.List;
 import java.util.Map;
 
 /**
- * Grand spells go past the normal limits on spell length and augments. They can only be cast by speaking an
- * incantation, which gets longer the further the spell is past those limits.
+ * Grand spells go past the normal limits on spell length and augments. They are cast by speaking an
+ * incantation, which gets longer the further the spell is past those limits. A server can also allow casting them
+ * without speaking.
  */
 public final class GrandSpells {
     public static final int BASE_GLYPH_LIMIT = 10;
 
-    /** Set while a spoken grand spell is being cast on this thread, which lifts the normal limits for it. */
+    /** Set while a grand spell is being cast on this thread, which lifts the normal limits for it. */
     private static final ThreadLocal<Boolean> CHANTING = ThreadLocal.withInitial(() -> false);
 
     private GrandSpells() {
@@ -24,6 +25,11 @@ public final class GrandSpells {
 
     public static boolean isEnabled() {
         return ServerConfig.ENABLE_VOICE_CASTING.get() && ServerConfig.ENABLE_GRAND_SPELLS.get();
+    }
+
+    /** False if the server lets players cast grand spells like any other spell. */
+    public static boolean isVoiceRequired() {
+        return ServerConfig.GRAND_SPELLS_REQUIRE_VOICE.get();
     }
 
     /** Glyphs a spell may have before it becomes a grand spell. */
@@ -78,11 +84,12 @@ public final class GrandSpells {
 
     /** Runs a cast with the normal limits lifted. */
     public static void chant(Runnable cast) {
+        boolean wasChanting = CHANTING.get();
         CHANTING.set(true);
         try {
             cast.run();
         } finally {
-            CHANTING.remove();
+            CHANTING.set(wasChanting);
         }
     }
 }

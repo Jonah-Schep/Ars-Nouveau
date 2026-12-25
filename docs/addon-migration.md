@@ -43,7 +43,8 @@ The fork added lines to Ars Nouveau's own classes for these.
 - [ ] **Overlay:** `IncantationOverlay`, from `ClientHandler`.
 - [ ] **Packet:** `PacketSpeakIncantation`, from `Networking`.
 - [ ] **Client config:** the four `incantations` settings, from `Config`.
-- [ ] **Server config:** the ten `incantations` settings, from `ServerConfig`.
+- [ ] **Server config:** the eleven `incantations` settings, from `ServerConfig`.
+- [ ] **Command:** `GrandVoiceCommand`, which registers itself and only needs its package and mod ID changed.
 - [ ] **Text:** the incantation, spell glyph, key binding and Fiery Swamp strings, from `LangDatagen` and `en_us.json`.
 - [ ] **Fiery Swamp:** recipe, item model, texture, EMI default recipe entry and documentation page. The example shows the recipe and documentation parts.
 
@@ -51,8 +52,9 @@ The fork added lines to Ars Nouveau's own classes for these.
 
 | Current edit | In an add-on | Mixin? |
 |---|---|---|
-| `SpellResolver.canCast` refuses grand spells that are not spoken | Cancel `SpellCastEvent` | No |
-| `SpellResolver` limits the mana cost of a spoken grand spell to a full bar | Lower `currentCost` in `SpellCostCalcEvent.Pre` and `.Post`, with the lowest listener priority | No |
+| `SpellResolver.canCast` refuses grand spells that are not spoken, unless `grandSpellsRequireVoice` is off | Cancel `SpellCastEvent` | No |
+| `SpellResolver.canCast` lifts the augment limits for a player's unspoken grand spell when that setting is off | Part of the augment limit mixin below, which must then know who is casting | **Yes** |
+| `SpellResolver` limits the mana cost of a player's grand spell to a full bar | Lower `currentCost` in `SpellCostCalcEvent.Pre` and `.Post`, with the lowest listener priority | No |
 | `EffectExplosion` starts a `GrandExplosionEvent` above a certain intensity | Cancel `EffectResolveEvent.Pre` for that glyph and run the add-on's explosion. The spell's other effects still run | No |
 | `ANExplosion.hurtEntities` was split out of `explode` | Pass a damage calculator that spares all blocks, or use a subclass | No |
 | `ActionAugmentationPolicyValidator` lifts augment limits | Mixin, keeping the difference between writing a spell and casting one | **Yes** |

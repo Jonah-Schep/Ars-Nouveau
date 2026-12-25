@@ -31,6 +31,7 @@ public class ServerConfig {
     public static ModConfigSpec.BooleanValue ALLOW_PLAYER_INCANTATIONS;
     public static ModConfigSpec.IntValue MIN_INCANTATION_LENGTH;
     public static ModConfigSpec.BooleanValue ENABLE_GRAND_SPELLS;
+    public static ModConfigSpec.BooleanValue GRAND_SPELLS_REQUIRE_VOICE;
     public static ModConfigSpec.IntValue GRAND_SPELL_MAX_GLYPHS;
     public static ModConfigSpec.IntValue GRAND_SPELL_BASE_WORDS;
     public static ModConfigSpec.IntValue GRAND_SPELL_WORDS_PER_GLYPH;
@@ -84,8 +85,10 @@ public class ServerConfig {
                 .defineListAllowEmpty("incantations", List::of, () -> "phrase=spell name", entry -> entry instanceof String s && s.indexOf('=') > 0);
         BLOCKED_INCANTATIONS = SERVER_BUILDER.comment("Phrases players may not use as incantations.")
                 .defineListAllowEmpty("blocked", List::of, () -> "", entry -> entry instanceof String);
-        ENABLE_GRAND_SPELLS = SERVER_BUILDER.comment("Can spells go past the normal glyph and augment limits? These grand spells can only be cast by speaking a long incantation.")
+        ENABLE_GRAND_SPELLS = SERVER_BUILDER.comment("Can spells go past the normal glyph and augment limits? These grand spells are cast by speaking a long incantation.")
                 .define("enableGrandSpells", true);
+        GRAND_SPELLS_REQUIRE_VOICE = SERVER_BUILDER.comment("Must grand spells be spoken? If false, players can also cast them like any other spell. Operators can change this with /ars-grand-voice.")
+                .define("grandSpellsRequireVoice", true);
         GRAND_SPELL_MAX_GLYPHS = SERVER_BUILDER.comment("Most glyphs a grand spell may have.").defineInRange("grandSpellMaxGlyphs", 100, 10, 200);
         GRAND_SPELL_BASE_WORDS = SERVER_BUILDER.comment("Fewest words in the incantation of any grand spell.").defineInRange("grandSpellBaseWords", 12, 1, 200);
         GRAND_SPELL_WORDS_PER_GLYPH = SERVER_BUILDER.comment("Extra words for each glyph or augment past the normal limits.").defineInRange("grandSpellWordsPerGlyph", 3, 0, 20);
